@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapa Programático — Juan Carlos Pinzón: Orden y Seguridad para el Progreso</title>
+<title>Pinzón vs 4R Paloma Valencia — Análisis de Brechas e Integración</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -12,47 +12,78 @@ body {
   color: #1a1a1a;
   padding: 24px 16px 48px;
 }
-.mapa-wrap { max-width: 1280px; margin: 0 auto; }
+.mapa-wrap { max-width: 1380px; margin: 0 auto; }
 
 /* ── CABECERA ── */
 .titulo-macro {
   text-align: center;
-  background: #4B1528;
-  color: #FBEAF0;
-  padding: 20px 36px;
-  border-radius: 12px;
-  font-size: 22px;
+  background: linear-gradient(135deg, #0d3b6e 0%, #1a5fa5 100%);
+  color: #fff;
+  padding: 20px 36px 14px;
+  border-radius: 12px 12px 0 0;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+.titulo-sub-wrap {
+  background: #4B1528;
+  border-radius: 0 0 12px 12px;
+  padding: 10px 36px 14px;
+  text-align: center;
   margin-bottom: 6px;
 }
 .titulo-sub {
-  text-align: center;
-  font-size: 11.5px;
-  color: #666;
-  margin: 4px 0 0;
+  font-size: 12px;
+  color: #f8d4de;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.trunk-line { width: 3px; height: 24px; background: #4B1528; margin: 8px auto; }
-.instruccion {
-  text-align: center;
-  font-size: 12px;
-  color: #888;
-  margin: 0 0 16px;
-}
+.trunk-line { width: 3px; height: 20px; background: #4B1528; margin: 8px auto; }
 
 /* ── LEYENDA ── */
 .legend-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 20px;
+  gap: 8px;
+  margin: 0 0 6px;
   justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e0ddd6;
 }
-.legend-dot { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #555; }
-.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.legend-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.lb-full    { background: rgba(22,163,74,.12);   color: #15803d;   border: 1px solid rgba(22,163,74,.4); }
+.lb-partial { background: rgba(217,119,6,.12);   color: #b45309;   border: 1px solid rgba(217,119,6,.4); }
+.lb-no      { background: rgba(220,38,38,.10);   color: #b91c1c;   border: 1px solid rgba(220,38,38,.35); }
+.legend-sep { width: 1px; height: 20px; background: #ddd; }
+
+.instruccion {
+  text-align: center;
+  font-size: 11.5px;
+  color: #888;
+  margin: 6px 0 14px;
+  font-style: italic;
+}
 
 /* ── GRID ── */
 .lineas-grid {
@@ -61,7 +92,6 @@ body {
   gap: 12px;
 }
 .linea-full  { grid-column: 1 / -1; }
-.linea-2col  { grid-column: span 2; }
 
 /* ── CARD ── */
 .linea-card {
@@ -84,27 +114,83 @@ body {
 }
 .linea-num { font-size: 22px; font-weight: 700; opacity: 0.35; line-height: 1; flex-shrink: 0; }
 .linea-body { background: #fff; border-top: 1px solid #eee; flex: 1; }
+
+/* ── TAREA ITEM ── */
 .tarea-item {
-  padding: 8px 13px;
+  padding: 8px 13px 8px 10px;
   font-size: 11.5px;
   line-height: 1.5;
   border-bottom: 1px solid #f2f2f0;
-  color: #444;
-  cursor: pointer;
-  transition: background 0.12s;
+  color: #333;
   display: flex;
   align-items: flex-start;
-  gap: 5px;
+  gap: 0;
 }
 .tarea-item:last-child { border-bottom: none; }
-.tarea-item:hover { background: #f7f6f2; }
+
+.status-bar {
+  width: 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+  margin-right: 9px;
+  min-height: 20px;
+}
+.status-full    { background: #16a34a; }
+.status-partial { background: #d97706; }
+.status-no      { background: #dc2626; }
+
+.tarea-content { flex: 1; }
+
 .tarea-letra {
   font-weight: 700;
   color: #111;
-  flex-shrink: 0;
-  min-width: 16px;
+  margin-right: 4px;
 }
-.tarea-texto { flex: 1; }
+
+/* ── STATUS BADGE ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sb-full    { background: rgba(22,163,74,.13);  color: #15803d;  border: 1px solid rgba(22,163,74,.4); }
+.sb-partial { background: rgba(217,119,6,.13);  color: #b45309;  border: 1px solid rgba(217,119,6,.4); }
+.sb-no      { background: rgba(220,38,38,.10);  color: #b91c1c;  border: 1px solid rgba(220,38,38,.35); }
+
+/* ── 4R BADGE ── */
+.r-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 3px;
+  white-space: nowrap;
+}
+.r1 { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+.r2 { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.r3 { background: #fef9c3; color: #713f12; border: 1px solid #fde047; }
+.r4 { background: #fce7f3; color: #831843; border: 1px solid #f9a8d4; }
+.rnew { background: #f3e8ff; color: #581c87; border: 1px solid #c4b5fd; }
+
+.tarea-desc { color: #333; }
+
+/* ── ROW BACKGROUNDS ── */
+.tarea-item.t-full    { background: rgba(22,163,74,.04); }
+.tarea-item.t-partial { background: rgba(217,119,6,.04); }
+.tarea-item.t-no      { background: rgba(220,38,38,.03); }
 
 /* ── MODAL ── */
 .modal-overlay {
@@ -122,7 +208,7 @@ body {
   background: #fff;
   border-radius: 12px;
   width: 100%;
-  max-width: 920px;
+  max-width: 960px;
   max-height: 88vh;
   overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0,0,0,0.25);
@@ -146,18 +232,24 @@ body {
 .modal-close:hover { background: #f0f0f0; }
 .modal-body { padding: 20px 22px; }
 
+/* ── STATUS INFO EN MODAL ── */
+.modal-status-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.modal-status-label { font-size: 11px; font-weight: 600; color: #888; }
+
 /* ── TABLA MODAL ── */
 .meta-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12px;
   table-layout: fixed;
+  margin-top: 8px;
 }
-.meta-table colgroup col:nth-child(1) { width: 100px; }
-.meta-table colgroup col:nth-child(2) { width: auto; }
-.meta-table colgroup col:nth-child(3) { width: 160px; }
-.meta-table colgroup col:nth-child(4) { width: 180px; }
-.meta-table colgroup col:nth-child(5) { width: 180px; }
 .meta-table th {
   background: #f4f2ec;
   padding: 8px 10px;
@@ -178,31 +270,65 @@ body {
 }
 .meta-table tr:nth-child(even) td { background: #faf9f6; }
 .meta-table td.cuando { font-weight: 700; color: #111; white-space: nowrap; font-size: 11px; }
-.meta-table td.metas { font-weight: 500; }
+
+/* ── FOOTER ── */
+.footer-strip {
+  margin-top: 28px;
+  padding: 16px 24px;
+  background: #0d3b6e;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #fff;
+}
+.footer-title { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+.footer-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.stat-full    { background: rgba(22,163,74,.2);  color: #4ade80;  border: 1px solid rgba(22,163,74,.4); }
+.stat-partial { background: rgba(217,119,6,.2);  color: #fbbf24;  border: 1px solid rgba(217,119,6,.4); }
+.stat-no      { background: rgba(220,38,38,.2);  color: #f87171;  border: 1px solid rgba(220,38,38,.4); }
+.footer-candidate { font-size: 11px; opacity: 0.6; letter-spacing: 0.06em; }
+
+/* ── HOVER ── */
+.tarea-item { cursor: pointer; transition: filter 0.12s; }
+.tarea-item:hover { filter: brightness(0.97); }
 </style>
 </head>
 <body>
 <div class="mapa-wrap">
 
-  <div class="titulo-macro">ORDEN Y SEGURIDAD PARA EL PROGRESO</div>
-  <p class="titulo-sub">Juan Carlos Pinzón · Programa de Seguridad y Defensa 2026–2030</p>
+  <div class="titulo-macro">ANÁLISIS COMPARATIVO: PINZÓN vs. PALOMA VALENCIA · LAS 4R</div>
+  <div class="titulo-sub-wrap">
+    <p class="titulo-sub">Juan Carlos Pinzón — Programa Orden y Seguridad 2026–2030 · ¿Qué tiene Pinzón que debemos integrar a las 4R?</p>
+  </div>
   <div class="trunk-line"></div>
-  <p class="instruccion">Haz clic en cualquier tarea para ver su detalle operativo: Cuándo · Cómo · Medios · Para qué · Metas</p>
 
   <div class="legend-bar">
-    <span class="legend-dot"><span class="dot" style="background:#185FA5"></span>1. Seg. ciudadana</span>
-    <span class="legend-dot"><span class="dot" style="background:#C94B1E"></span>2. Extorsión</span>
-    <span class="legend-dot"><span class="dot" style="background:#0F6E56"></span>3. Control territorial</span>
-    <span class="legend-dot"><span class="dot" style="background:#8B3210"></span>4. Narcotráfico</span>
-    <span class="legend-dot"><span class="dot" style="background:#4A3FB5"></span>5. Crimen organizado</span>
-    <span class="legend-dot"><span class="dot" style="background:#2E6010"></span>6. Fuerza Pública</span>
-    <span class="legend-dot"><span class="dot" style="background:#08544A"></span>7. Coop. internacional</span>
-    <span class="legend-dot"><span class="dot" style="background:#4B1528"></span>8. Defensa nacional</span>
-    <span class="legend-dot"><span class="dot" style="background:#5C3306"></span>9. GSED / Desarrollo</span>
+    <span class="legend-title">Estado de integración a las 4R:</span>
+    <span class="legend-badge lb-full">● YA CUBIERTO en las 4R</span>
+    <span class="legend-badge lb-partial">● PARCIALMENTE CUBIERTO — enriquecer</span>
+    <span class="legend-badge lb-no">● NO EXISTE en las 4R — INCORPORAR</span>
+    <div class="legend-sep"></div>
+    <span class="r-badge r1">R1</span><span style="font-size:10px;color:#555"> Reducir ingresos ilegales</span>
+    <span class="r-badge r2">R2</span><span style="font-size:10px;color:#555"> Robustecer Fuerza Pública</span>
+    <span class="r-badge r3">R3</span><span style="font-size:10px;color:#555"> Reenamorar comunidades</span>
+    <span class="r-badge r4">R4</span><span style="font-size:10px;color:#555"> Restablecer legalidad</span>
+    <span class="r-badge rnew">NUEVO EJE</span><span style="font-size:10px;color:#555"> Propuesto para incorporar</span>
   </div>
+  <p class="instruccion">Haz clic en cualquier tarea para ver su detalle completo (Cuándo · Cómo · Medios · Para qué · Metas)</p>
 
   <div class="lineas-grid" id="lineasGrid"></div>
-</div>
+
+</div><!-- /mapa-wrap -->
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
@@ -215,972 +341,453 @@ body {
         </div>
         <button class="modal-close" id="modalCloseBtn">✕ cerrar</button>
       </div>
+      <div class="modal-status-row" id="modalStatusRow"></div>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
 
+<div class="footer-strip" id="footerStrip">
+  <div class="footer-title">PALOMA VALENCIA 2026 · Equipo programático de seguridad</div>
+  <div class="footer-stats" id="footerStats"></div>
+  <div class="footer-candidate">Análisis interno · Brechas vs. Pinzón · Las 4R</div>
+</div>
+
 <script>
-// ──────────────────────────────────────────────
-//  PALETA (una sola declaración)
-// ──────────────────────────────────────────────
 const LINE_COLORS = [
-  '#185FA5', // 1
-  '#C94B1E', // 2
-  '#0F6E56', // 3
-  '#8B3210', // 4
-  '#4A3FB5', // 5
-  '#2E6010', // 6
-  '#08544A', // 7
-  '#4B1528', // 8
-  '#5C3306'  // 9
+  '#185FA5','#C94B1E','#0F6E56','#8B3210','#4A3FB5','#2E6010','#08544A','#4B1528','#5C3306'
 ];
 
-// ──────────────────────────────────────────────
-//  DATOS: 9 LÍNEAS ESTRATÉGICAS COMPLETAS
-// ──────────────────────────────────────────────
+// STATUS: "full" | "partial" | "no"
+// r4tag: label to show where it goes in las 4R
+// nota: brief note for the modal on what to add/where
+
 const LINEAS = [
 
-  // ══════════════════════════════════════════
-  // LÍNEA 1
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 1 ══════
   {
     num: 1,
     titulo: "Seguridad integral ciudadana y prevención del delito",
     tareas: [
       {
         letra: "a",
-        desc: "Reducir el homicidio y el hurto en todas sus modalidades mediante acciones coordinadas de prevención, control y recuperación de entornos inseguros.",
+        desc: "Reducir el homicidio y el hurto en todas sus modalidades (ENIF en 60 municipios, análisis criminal diario, corredores urbanos).",
+        status: "partial",
+        r4tag: ["R3","R4"],
+        nota: "Las 4R contemplan reducción de homicidio y hurto (Ejes 5.3 y 5.4), pero sin el esquema ENIF focalizado en 60 municipios ni el panel presidencial de análisis diario. Incorporar el modelo de intervención focalizada y la analítica diaria a Eje 5 (R3) y Eje 8 (R4).",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Despliegue del Esquema Nacional de Intervención Focalizada (ENIF) en 60 municipios priorizados; acciones integradas contra estructuras de homicidio y hurto; recuperación de corredores urbanos estratégicos con análisis criminal diario.",
-            medios: "Policía Nacional (DIPOL, DIJIN), Fiscalía, alcaldías; plataformas de análisis criminal; articulación con comercio, transporte y autoridades territoriales.",
-            paraque: "Revertir la tendencia delictiva, restablecer el control institucional en áreas de mayor impacto y garantizar condiciones inmediatas de seguridad para la ciudadanía y la actividad económica.",
-            metas: "Homicidio –15% en municipios priorizados. Hurto total –25%. 80 estructuras criminales desarticuladas. 300 entornos críticos recuperados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Sistema Nacional de Seguridad Urbana (SNSU); unidades territoriales permanentes; desarme focalizado en grandes ciudades; transformación física y social de corredores inseguros; prevención integral para jóvenes en riesgo; analítica predictiva para orientar intervenciones.",
-            medios: "MinInterior, MinDefensa, DNP, DPS, alcaldías, gobernaciones, ICBF, SENA; interoperabilidad de datos; inversión en urbanismo seguro; cooperación internacional; inteligencia artificial.",
-            paraque: "Reducir de manera sostenida el homicidio y el hurto, estabilizar territorios urbanos sensibles y garantizar entornos seguros para la inversión, la movilidad y el desarrollo económico.",
-            metas: "Tasa de homicidio de un solo dígito. Hurto –50%. 1.500 entornos transformados. SNSU implementado en capitales y ciudades intermedias. 200.000 jóvenes en programas preventivos."
-          }
+          { cuando:"T1·100 días", como:"Despliegue ENIF en 60 municipios priorizados; acciones integradas contra homicidio y hurto; recuperación de corredores urbanos con análisis criminal diario.", medios:"Policía (DIPOL, DIJIN), Fiscalía, alcaldías; analítica criminal; comercio y transporte.", paraque:"Revertir tendencia delictiva y restablecer control institucional en áreas de mayor impacto.", metas:"Homicidio –15% en municipios priorizados. Hurto total –25%. 80 estructuras desarticuladas. 300 entornos recuperados." },
+          { cuando:"T2·Resto período", como:"Sistema Nacional de Seguridad Urbana (SNSU); unidades territoriales permanentes; desarme focalizado; analítica predictiva.", medios:"MinInterior, MinDefensa, DNP, DPS, alcaldías, ICBF, SENA; IA.", paraque:"Reducir sostenidamente homicidio y hurto, estabilizar territorios urbanos.", metas:"Tasa homicidio un dígito. Hurto –50%. 1.500 entornos transformados. 200.000 jóvenes en programas preventivos." }
         ]
       },
       {
         letra: "b",
-        desc: "Establecer un programa nacional de prevención de violencias y protección de familias, niños, jóvenes y comunidades.",
+        desc: "Programa nacional de prevención de violencias y protección de familias, niños, jóvenes y comunidades (PNPPC).",
+        status: "partial",
+        r4tag: ["R3"],
+        nota: "Las 4R tienen prevención de reclutamiento (Acción 4.4) y convivencia (Eje 5). Sin embargo, el PNPPC de Pinzón es más estructurado: 60 municipios priorizados, rutas psicosociales integradas, seguimiento de jóvenes en riesgo. Enriquecer Acción 4.4 y 5.1 con este modelo.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear el Programa Nacional de Protección y Prevención Comunitaria (PNPPC) en 60 municipios priorizados; identificación y seguimiento de niños, jóvenes y familias en riesgo; activación de rutas integradas de apoyo psicosocial, escolar y comunitario.",
-            medios: "ICBF, MinInterior, MinEducación, DPS, alcaldías, Policía Nacional (Infancia y Adolescencia); equipos psicosociales territoriales; plataformas de análisis de riesgo.",
-            paraque: "Reducir factores de riesgo asociados a violencia, reclutamiento, consumo y conflictividad familiar; fortalecer el tejido social y la corresponsabilidad comunitaria.",
-            metas: "60 PNPPC activos. 30.000 niños y jóvenes caracterizados y vinculados. 600 entornos escolares intervenidos. 100% de rutas de protección activadas en territorios priorizados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Crear el Sistema Integral de Prevención de Violencias (SIPREV); expansión del PNPPC a ciudades intermedias y rurales; programas de habilidades para la vida, empleabilidad juvenil y fortalecimiento familiar; redes territoriales de protección comunitaria.",
-            medios: "ICBF, MinEducación, MinTrabajo, DPS, alcaldías, gobernaciones, sector privado, cooperación internacional; interoperabilidad de bases de riesgo.",
-            paraque: "Reducir de manera sostenida la violencia intrafamiliar, el reclutamiento, la deserción escolar, el consumo de sustancias y la participación de jóvenes en actividades delictivas.",
-            metas: "Violencia intrafamiliar –30% en municipios priorizados. Reclutamiento de jóvenes –40%. 250.000 jóvenes en programas de prevención y empleabilidad. 3.000 entornos protectores transformados. SIPREV operando a nivel nacional."
-          }
+          { cuando:"T1·100 días", como:"Crear PNPPC en 60 municipios; identificar y seguir niños y jóvenes en riesgo; activar rutas integradas psicosociales, escolares y comunitarias.", medios:"ICBF, MinInterior, MinEducación, DPS, alcaldías, Policía Infancia.", paraque:"Reducir factores de riesgo de violencia, reclutamiento, consumo y conflictividad familiar.", metas:"60 PNPPC activos. 30.000 niños vinculados. 600 entornos escolares intervenidos." },
+          { cuando:"T2·Resto período", como:"Sistema Integral de Prevención de Violencias (SIPREV); expansión a ciudades intermedias; empleabilidad juvenil; redes de protección comunitaria.", medios:"ICBF, MinEducación, MinTrabajo, DPS, sector privado.", paraque:"Reducir violencia intrafamiliar, reclutamiento y deserción escolar.", metas:"Violencia intrafamiliar –30%. Reclutamiento –40%. 250.000 jóvenes en programas." }
         ]
       },
       {
         letra: "c",
-        desc: "Impulsar una justicia rápida, cercana y efectiva para resolver conflictos sin violencia.",
+        desc: "Justicia rápida y cercana para resolver conflictos sin violencia (Puntos Integrados de Justicia Cercana — PIJC).",
+        status: "no",
+        r4tag: ["R4","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. Los PIJC (Puntos Integrados de Justicia Cercana) son una propuesta concreta de Pinzón que va más allá de lo contemplado. Incorporar como nueva acción en Eje 7 (R4 — Supremacía Judicial): 'Justicia rápida y cercana en territorios priorizados'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Implementar Puntos Integrados de Justicia Cercana (PIJC) en 60 municipios críticos; conciliación inmediata en conflictos de convivencia; interoperabilidad entre comisarías de familia, centros de conciliación e inspectores de convivencia y Policía Nacional.",
-            medios: "MinJusticia, Fiscalía, comisarías de familia, inspectores de convivencia, alcaldías; plataformas digitales; conciliadores certificados.",
-            paraque: "Reducir conflictos que escalan a violencia y mejorar el acceso ciudadano a soluciones rápidas.",
-            metas: "60 PIJC operando. 40% más de casos resueltos sin judicialización. Reducción de al menos 15% en riñas y conflictos urbanos."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Red Nacional de Justicia Cercana con cobertura en todo el territorio; plataforma digital de acceso a servicios de justicia; formación de conciliadores comunitarios en territorios críticos.",
-            medios: "MinJusticia, Fiscalía, rama judicial, alcaldías, gobernaciones; tecnología digital; financiamiento cooperación internacional.",
-            paraque: "Descongestionar el sistema judicial, reducir la escalada de conflictos y aumentar la percepción de justicia efectiva en la ciudadanía.",
-            metas: "Red Nacional de Justicia Cercana en 32 capitales y 200 municipios. Tiempo de resolución de conflictos –40%. 500.000 casos resueltos por vía alternativa por año."
-          }
+          { cuando:"T1·100 días", como:"Implementar PIJC en 60 municipios críticos; conciliación inmediata en conflictos de convivencia; interoperabilidad comisarías–conciliadores–Policía.", medios:"MinJusticia, Fiscalía, comisarías, alcaldías; conciliadores certificados.", paraque:"Reducir conflictos que escalan a violencia; mejorar acceso a soluciones rápidas.", metas:"60 PIJC operando. +40% casos resueltos sin judicialización. –15% riñas y conflictos." },
+          { cuando:"T2·Resto período", como:"Red Nacional de Justicia Cercana con cobertura nacional; plataforma digital; formación de conciliadores comunitarios.", medios:"MinJusticia, Fiscalía, alcaldías, gobernaciones; tecnología digital.", paraque:"Descongestionar sistema judicial y aumentar percepción de justicia efectiva.", metas:"Red en 32 capitales y 200 municipios. Tiempo de resolución –40%. 500.000 casos/año por vía alternativa." }
         ]
       },
       {
         letra: "d",
-        desc: "Promover la participación de comunidades, autoridades y sector privado en la toma de decisiones sobre seguridad y convivencia.",
+        desc: "Participación de comunidades, autoridades y sector privado en decisiones de seguridad (Consejos Locales de Seguridad — CLSC).",
+        status: "partial",
+        r4tag: ["R3"],
+        nota: "Las 4R tienen redes de cooperación ciudadana (Acción 4.2, 4.6). Pinzón suma el componente empresarial y gremial formal (CLSC con cámaras de comercio). Enriquecer Eje 4 (R3) con participación del sector productivo.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Consolidar los Consejos Locales de Seguridad y Convivencia (CLSC) con participación empresarial, comunitaria y juvenil; agendas trimestrales de seguridad; integración de redes comerciales y de transporte en la prevención del delito.",
-            medios: "MinInterior, alcaldías, gremios, cámaras de comercio, asociaciones comunitarias, empresas privadas.",
-            paraque: "Alinear prioridades territoriales y fortalecer la corresponsabilidad ciudadana y empresarial.",
-            metas: "60 CLSC instalados. 300 organizaciones vinculadas. 500 propuestas comunitarias incorporadas a planes locales."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Construir la Red Nacional de Seguridad y Convivencia (RENASEC) articulando comunidad, sector productivo y autoridades; formación ciudadana en prevención y resolución de conflictos; planes territoriales de seguridad co-diseñados con la comunidad.",
-            medios: "MinInterior, alcaldías, gobernaciones, sector privado, juntas de acción comunal, universidades.",
-            paraque: "Crear mecanismos sostenibles de participación que influyan en decisiones locales y mejoren la legitimidad institucional.",
-            metas: "RENASEC en 32 capitales y 200 municipios. 1 millón de ciudadanos formados en corresponsabilidad. 1.500 iniciativas comunitarias implementadas."
-          }
+          { cuando:"T1·100 días", como:"Consolidar CLSC con participación empresarial, comunitaria y juvenil en 60 municipios.", medios:"MinInterior, alcaldías, gremios, cámaras de comercio, empresas privadas.", paraque:"Alinear prioridades territoriales y fortalecer corresponsabilidad ciudadana y empresarial.", metas:"60 CLSC instalados. 300 organizaciones vinculadas." },
+          { cuando:"T2·Resto período", como:"Red Nacional de Seguridad y Convivencia (RENASEC); formación ciudadana en prevención; planes co-diseñados con comunidad.", medios:"MinInterior, alcaldías, gobernaciones, sector privado, universidades.", paraque:"Crear mecanismos sostenibles de participación que mejoren legitimidad institucional.", metas:"RENASEC en 32 capitales y 200 municipios. 1 millón de ciudadanos formados." }
         ]
       },
       {
         letra: "e",
-        desc: "Implementar un sistema nacional de información, análisis y seguimiento para decisiones basadas en datos y focalización territorial.",
+        desc: "Sistema nacional de información, análisis y seguimiento para decisiones basadas en datos (PUSC / SINISEC).",
+        status: "no",
+        r4tag: ["R2","NUEVO EJE"],
+        nota: "NO EXISTE como sistema autónomo en las 4R. Pinzón propone la PUSC (Plataforma Unificada) y SINISEC (Sistema Nacional de Información) con analítica predictiva y panel presidencial. Las 4R mencionan mapas criminales (Acción 1.1) pero no un sistema integrado de estas características. Incorporar como nueva acción en Eje 1 (R1) o Eje 3 (R2).",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear la Plataforma Unificada de Seguridad y Convivencia (PUSC) integrando datos policiales, judiciales, sociales y territoriales; seguimiento diario de homicidio, hurto, violencia intrafamiliar y extorsión; panel presidencial de análisis.",
-            medios: "Policía Nacional, Fiscalía, MinInterior, MinJusticia, DNP, alcaldías; interoperabilidad de bases; analítica básica; observatorios locales.",
-            paraque: "Orientar decisiones de seguridad con evidencia y focalización territorial precisa.",
-            metas: "PUSC operando en 60 municipios. Análisis diario consolidado. Priorización nacional basada en datos."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Crear el Sistema Nacional de Información para la Seguridad Ciudadana (SINISEC) con analítica avanzada, mapas predictivos, alertas tempranas y seguimiento a intervenciones; obligatorio para capitales y ciudades intermedias.",
-            medios: "MinInterior, DNP, Policía Nacional, Fiscalía, alcaldías, gobernaciones; IA; interoperabilidad completa; inversión tecnológica.",
-            paraque: "Sostener políticas basadas en datos, anticipar tendencias delictivas y evaluar el impacto territorial de las intervenciones.",
-            metas: "SINISEC operando en todo el país. Reportes mensuales verificables. Evaluación de impacto anual en 200 municipios."
-          }
+          { cuando:"T1·100 días", como:"Crear PUSC integrando datos policiales, judiciales, sociales y territoriales; seguimiento diario de homicidio, hurto, violencia y extorsión; panel presidencial.", medios:"Policía, Fiscalía, MinInterior, DNP, alcaldías; interoperabilidad de bases.", paraque:"Orientar decisiones con evidencia y focalización territorial precisa.", metas:"PUSC en 60 municipios. Análisis diario consolidado." },
+          { cuando:"T2·Resto período", como:"SINISEC con analítica avanzada, mapas predictivos, alertas tempranas; obligatorio para capitales.", medios:"MinInterior, DNP, Policía, Fiscalía, IA.", paraque:"Anticipar tendencias delictivas y evaluar impacto territorial.", metas:"SINISEC operando en todo el país. Evaluación de impacto anual en 200 municipios." }
         ]
       },
       {
         letra: "f",
-        desc: "Articular la seguridad privada con la Fuerza Pública para fortalecer la prevención del delito en entornos urbanos.",
+        desc: "Articulación de seguridad privada con la Fuerza Pública para prevención urbana (MAOSP / RENASPI).",
+        status: "no",
+        r4tag: ["R3","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. La articulación formal con el sector de seguridad privada (20.000 cámaras integradas, protocolos unificados) es un multiplicador de capacidades que Pinzón desarrolla en detalle. Incorporar como nueva tarea en Eje 5 (R3 — Seguridad Ciudadana y Convivencia).",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear el Mecanismo de Articulación Operativa con la Seguridad Privada (MAOSP); protocolos unificados de reporte; integración de cámaras privadas a la videovigilancia pública; coordinación con vigilancia de comercio y transporte.",
-            medios: "Policía Nacional, SuperVigilancia, empresas de seguridad, cámaras de comercio, gremios, sistemas de videovigilancia.",
-            paraque: "Convertir la seguridad privada en un multiplicador de capacidades de prevención urbana.",
-            metas: "MAOSP operando en 20 ciudades. 5.000 cámaras privadas integradas. Protocolos unificados en comercio y transporte."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Crear la Red Nacional de Seguridad Privada Integrada (RENASPI); certificación avanzada del personal; interoperabilidad en tiempo real; participación en corredores seguros y zonas logísticas.",
-            medios: "SuperVigilancia, Policía Nacional, gremios, empresas logísticas, aseguradoras, centros de monitoreo integrados.",
-            paraque: "Fortalecer la prevención en áreas urbanas, zonas comerciales, centros logísticos y corredores de movilidad.",
-            metas: "RENASPI en 32 capitales y 120 municipios. Integración de 20.000 cámaras privadas. Profesionalización del 100% del personal del sector."
-          }
+          { cuando:"T1·100 días", como:"Crear MAOSP; protocolos unificados de reporte; integrar cámaras privadas a videovigilancia pública; coordinación con vigilancia de comercio y transporte.", medios:"Policía, SuperVigilancia, empresas de seguridad, cámaras de comercio; videovigilancia.", paraque:"Convertir seguridad privada en multiplicador de capacidades de prevención urbana.", metas:"MAOSP en 20 ciudades. 5.000 cámaras privadas integradas." },
+          { cuando:"T2·Resto período", como:"Red Nacional de Seguridad Privada Integrada (RENASPI); certificación avanzada; interoperabilidad en tiempo real.", medios:"SuperVigilancia, Policía, gremios, aseguradoras, centros de monitoreo.", paraque:"Fortalecer prevención en áreas urbanas, zonas comerciales y corredores logísticos.", metas:"RENASPI en 32 capitales. 20.000 cámaras integradas. Personal 100% profesionalizado." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 2
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 2 ══════
   {
     num: 2,
     titulo: "Ofensiva institucional contra la extorsión",
     tareas: [
       {
         letra: "a",
-        desc: "Fortalecer los grupos GAULA de la Policía y las Fuerzas Militares.",
+        desc: "Fortalecer GAULA de Policía y Fuerzas Militares con células de análisis financiero y capacidades ciber-digitales.",
+        status: "full",
+        r4tag: ["R4"],
+        nota: "Cubierto en Eje 7 (R4) y Acción 5.3. Las 4R contemplan estrategias focalizadas contra extorsión y reducción de impunidad.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Reforzar capacidades operativas e investigativas de GAULAS Militares y DIASE-PONAL; priorización territorial en 60 municipios; crear células de análisis financiero; incrementar capacidades tecnológicas para extorsión ciber-digital y carcelaria.",
-            medios: "Policía Nacional, FF.MM., MinDefensa, GAULAS, DIASE; tecnología forense digital; analítica de comunicaciones; nuevos equipos especializados.",
-            paraque: "Mejorar la capacidad inmediata de reacción y desarticulación de estructuras extorsivas.",
-            metas: "30 GAULAS (PONAL-EJERCOL) reforzados y fortalecidos. 200 capturas por extorsión. 15 estructuras desmanteladas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Transformar GAULAS-DIASE en unidades integradas de inteligencia e investigación extorsiva; entrenamiento avanzado; despliegue de unidades mixtas urbano-rural; interoperabilidad con Fiscalía, UIAF y proveedores digitales.",
-            medios: "GAULA-DIASE, MinDefensa, MinInterior, Fiscalía, UIAF; cooperación internacional; laboratorios digitales.",
-            paraque: "Reducir sostenidamente la extorsión urbana, carcelaria y ciber-digital.",
-            metas: "Extorsión –50% nacional. 100 estructuras extorsivas neutralizadas."
-          }
+          { cuando:"T1·100 días", como:"Reforzar GAULAS Militares y DIASE-PONAL; priorización territorial en 60 municipios; crear células de análisis financiero.", medios:"Policía, FF.MM., MinDefensa, GAULAS; tecnología forense digital.", paraque:"Mejorar reacción y desarticulación de estructuras extorsivas.", metas:"30 GAULAS reforzados. 200 capturas. 15 estructuras desmanteladas." },
+          { cuando:"T2·Resto período", como:"Transformar GAULAS en unidades integradas de inteligencia e investigación extorsiva; entrenamiento avanzado.", medios:"GAULA-DIASE, MinDefensa, Fiscalía, UIAF; cooperación internacional.", paraque:"Reducir sostenidamente la extorsión urbana, carcelaria y ciber-digital.", metas:"Extorsión –50% nacional. 100 estructuras neutralizadas." }
         ]
       },
       {
         letra: "b",
-        desc: "Desarrollar gestión asociada entre Fiscalía, UIAF, DIJIN y GAULAS para respuesta judicial oportuna y captura con judicialización inmediata.",
+        desc: "Unidad Nacional de Respuesta Extorsiva (UNRE) integrando Fiscalía, GAULA, UIAF y Policía Judicial para judicialización en menos de 72 horas.",
+        status: "no",
+        r4tag: ["R4","NUEVO EJE"],
+        nota: "NO EXISTE como unidad específica en las 4R. La UNRE (judicialización en menos de 72h) es una propuesta concreta de alto impacto. Incorporar en Eje 7 (R4 — Supremacía Judicial) como nueva acción: 'Unidad de Respuesta Rápida Extorsiva'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear la Unidad Nacional de Respuesta Extorsiva (UNRE) integrando Fiscalía, GAULA-DIASE, UIAF y Policía Judicial para investigaciones ágiles con judicialización en menos de 72 horas.",
-            medios: "Fiscalía, Policía Judicial, UIAF, GAULA, alcaldías; analítica financiera; plataforma de intercambio de información.",
-            paraque: "Garantizar captura y judicialización rápida para aumentar la disuasión y la eficacia estatal.",
-            metas: "Tiempo de judicialización –20%. 300 capturas con soporte probatorio sólido."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Consolidación de la UNRE con unidades financieras, digitales y territoriales; protocolos uniformes de investigación para extorsión urbana, ciber-digital y carcelaria; interoperabilidad plena con SINISEC.",
-            medios: "Fiscalía, Policía, UIAF, MinJusticia; interoperabilidad de datos; equipos conjuntos territoriales.",
-            paraque: "Unificar la capacidad estatal de respuesta y elevar la efectividad judicial.",
-            metas: "Tasa de esclarecimiento de extorsión +30%. 1.000 investigaciones exitosas."
-          }
+          { cuando:"T1·100 días", como:"Crear UNRE integrando Fiscalía, GAULA, UIAF y Policía Judicial; investigaciones ágiles con judicialización en menos de 72 horas.", medios:"Fiscalía, Policía Judicial, UIAF, GAULA; analítica financiera.", paraque:"Garantizar captura y judicialización rápida para aumentar disuasión.", metas:"Tiempo judicialización –20%. 300 capturas con soporte probatorio sólido." },
+          { cuando:"T2·Resto período", como:"Consolidar UNRE con unidades financieras, digitales y territoriales; interoperabilidad plena.", medios:"Fiscalía, Policía, UIAF, MinJusticia.", paraque:"Unificar respuesta estatal y elevar efectividad judicial.", metas:"Tasa esclarecimiento extorsión +30%. 1.000 investigaciones exitosas." }
         ]
       },
       {
         letra: "c",
-        desc: "Implementar un frente empresarial antiextorsión y una mesa público-privada para la protección del comercio y el transporte.",
+        desc: "Frente Empresarial Antiextorsión (FEMA) con mesa público-privada para protección del comercio y transporte.",
+        status: "no",
+        r4tag: ["R3","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. El FEMA con participación gremial y empresarial es un mecanismo de prevención ausente en las 4R. Incorporar en Eje 5 (R3 — Seguridad Ciudadana) como nueva acción de articulación sector privado–Estado.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear el Frente Empresarial Antiextorsión (FEMA) en alianza con comercio, transporte y gremios; mesa nacional público-privada; protocolos de denuncia segura; línea empresarial priorizada.",
-            medios: "MinInterior, Policía Nacional-DIASE, GAULAS, cámaras de comercio, gremios, sector privado, empresas de transporte; plataformas digitales de alerta.",
-            paraque: "Integrar el sector productivo como aliado en prevención y denuncia.",
-            metas: "60 FEMAs instalados. 10.000 empresas vinculadas. Aumento del 25% en denuncias seguras."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Consolidar la Red Empresarial de Prevención y Respuesta Antiextorsión (RE-PRA) articulada con GAULA-DIASE y SINISEC; protocolos territoriales; blindaje de corredores logísticos.",
-            medios: "MinComercio, MinTransporte, cámaras de comercio, seguridad privada, gremios; sistemas de alerta en tiempo real.",
-            paraque: "Proteger la actividad económica y el transporte, y reducir la presión criminal sobre las empresas.",
-            metas: "200.000 empresas vinculadas. Extorsión al comercio –50%."
-          }
+          { cuando:"T1·100 días", como:"Crear FEMA en alianza con comercio, transporte y gremios; mesa nacional público-privada; protocolos de denuncia segura.", medios:"MinInterior, Policía-DIASE, GAULAS, cámaras de comercio, gremios.", paraque:"Integrar sector productivo como aliado en prevención y denuncia.", metas:"60 FEMAs instalados. 10.000 empresas vinculadas. +25% en denuncias seguras." },
+          { cuando:"T2·Resto período", como:"Red Empresarial de Prevención y Respuesta Antiextorsión (RE-PRA); blindaje de corredores logísticos.", medios:"MinComercio, MinTransporte, gremios; alertas en tiempo real.", paraque:"Proteger actividad económica y reducir presión criminal sobre empresas.", metas:"200.000 empresas vinculadas. Extorsión al comercio –50%." }
         ]
       },
       {
         letra: "d",
-        desc: "Afectar las finanzas criminales a través de procesos ágiles de extinción de dominio sobre bienes vinculados a la extorsión.",
+        desc: "Extinción de dominio ágil sobre bienes vinculados a extorsión.",
+        status: "full",
+        r4tag: ["R1","R4"],
+        nota: "Cubierto ampliamente en R1 (Acción 1.4 y 1.8 — extinción de dominio exprés) y R4 (Eje 7). Bien alineado.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Priorizar bienes vinculados a extorsión (bodegas, locales, vehículos, inmuebles); activar ruta rápida con Fiscalía, SAE y UIAF para extinción temprana.",
-            medios: "Fiscalía, SAE, UIAF, DIJIN-DIASE; equipos de extinción de dominio; analítica financiera.",
-            paraque: "Desmontar la capacidad económica de las organizaciones extorsivas.",
-            metas: "150 bienes ocupados. $200.000 millones impactados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Crear la Unidad Nacional de Extinción para Extorsión (UNEX); investigaciones financieras avanzadas; administración estratégica de bienes; impacto sobre el patrimonio criminal urbano y carcelario.",
-            medios: "Fiscalía, UIAF, SAE, cooperación internacional; sistemas de trazabilidad financiera.",
-            paraque: "Reducir sostenidamente la capacidad financiera de GAO, GDO y bandas urbanas.",
-            metas: "1.000 bienes afectados. Impacto financiero acumulado superior a $1 billón."
-          }
+          { cuando:"T1·100 días", como:"Priorizar bienes vinculados a extorsión; activar ruta rápida con Fiscalía, SAE y UIAF.", medios:"Fiscalía, SAE, UIAF, DIJIN-DIASE.", paraque:"Desmontar capacidad económica de organizaciones extorsivas.", metas:"150 bienes ocupados. $200.000M impactados." },
+          { cuando:"T2·Resto período", como:"Unidad Nacional de Extinción para Extorsión (UNEX); investigaciones financieras avanzadas.", medios:"Fiscalía, UIAF, SAE, cooperación internacional.", paraque:"Reducir sostenidamente capacidad financiera de GAO, GDO y bandas.", metas:"1.000 bienes afectados. Impacto superior a $1 billón." }
         ]
       },
       {
         letra: "e",
-        desc: "Bloquear las comunicaciones de presos extorsionistas mediante tecnología y acción penal.",
+        desc: "Bloqueo de comunicaciones en cárceles con inhibidores tecnológicos y acción penal contra extorsión carcelaria.",
+        status: "full",
+        r4tag: ["R4"],
+        nota: "Cubierto en R4 Acción 7.3 (bloqueo total de comunicaciones en centros penitenciarios). Bien alineado.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Instalar anillos tecnológicos de inhibición en 10 cárceles de mayor incidencia; vigilancia digital de comunicaciones; investigación inmediata de extorsión carcelaria; control al personal interno.",
-            medios: "INPEC, MinJusticia, MinInterior, MinTIC, Fiscalía, GAULA; inhibidores, analítica digital; proveedores de telecomunicaciones.",
-            paraque: "Reducir la extorsión carcelaria y responsabilizar a los actores internos.",
-            metas: "Extorsión carcelaria –20%. 10 cárceles con bloqueo total de señal."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Modernización tecnológica integral; uso de IA para detectar patrones de comunicación ilegal; judicialización de redes internas; infraestructura segura en todos los penales priorizados.",
-            medios: "MinJusticia, INPEC, operadores móviles, Fiscalía; sistemas antiintrusión de señal.",
-            paraque: "Eliminar el control criminal desde las cárceles.",
-            metas: "Extorsión carcelaria –60%. 40 cárceles con control total de comunicaciones."
-          }
+          { cuando:"T1·100 días", como:"Instalar anillos de inhibición en 10 cárceles de mayor incidencia; vigilancia digital; investigación inmediata.", medios:"INPEC, MinJusticia, MinTIC, Fiscalía, GAULA; inhibidores.", paraque:"Reducir extorsión carcelaria y responsabilizar actores internos.", metas:"Extorsión carcelaria –20%. 10 cárceles con bloqueo total." },
+          { cuando:"T2·Resto período", como:"Modernización tecnológica integral; IA para detectar patrones; infraestructura segura en todos los penales.", medios:"MinJusticia, INPEC, operadores móviles, Fiscalía.", paraque:"Eliminar control criminal desde las cárceles.", metas:"Extorsión carcelaria –60%. 40 cárceles con control total." }
         ]
       },
       {
         letra: "f",
-        desc: "Desmantelar las redes de \"gota a gota\" mediante investigación financiera y judicialización por extorsión, usura y lavado de activos.",
+        desc: "Fuerza de Tarea Nacional contra el 'Gota a Gota' con investigación financiera y judicialización por usura y lavado.",
+        status: "no",
+        r4tag: ["R1","NUEVO EJE"],
+        nota: "NO EXISTE como tarea específica en las 4R. El 'Gota a gota' como economía criminal urbana con su propia fuerza de tarea especializada no está contemplado. Incorporar en R1 (Eje 1 — Asfixia Financiera) como nueva acción.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear la Fuerza de Tarea Nacional contra el Gota a Gota (FT-GG); investigación financiera de prestamistas ilegales; capturas de cobradores violentos; rastreo de flujos digitales; protección a víctimas y comercio.",
-            medios: "DIJIN, GAULA, UIAF, Fiscalía, MinComercio; analítica financiera; inteligencia territorial.",
-            paraque: "Contener la expansión del gota a gota como economía criminal.",
-            metas: "500 capturas. 50 estructuras desmanteladas. $100.000 millones afectados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Operación sostenida del FT-GG; alianzas con sector financiero; investigaciones internacionales; judicialización por extorsión, usura, concierto y lavado; campañas de prevención urbana.",
-            medios: "Fiscalía, UIAF, DIJIN, GAULA, bancos, cooperación internacional.",
-            paraque: "Desmantelar redes transnacionales y urbanas de usura criminal.",
-            metas: "2.000 capturas. 150 estructuras neutralizadas. Gota a gota urbano –60%."
-          }
+          { cuando:"T1·100 días", como:"Crear FT-GG; investigación financiera de prestamistas ilegales; capturas de cobradores violentos; rastreo de flujos digitales.", medios:"DIJIN, GAULA, UIAF, Fiscalía; analítica financiera.", paraque:"Contener expansión del gota a gota como economía criminal.", metas:"500 capturas. 50 estructuras desmanteladas. $100.000M afectados." },
+          { cuando:"T2·Resto período", como:"Operación sostenida FT-GG; alianzas con sector financiero; investigaciones internacionales.", medios:"Fiscalía, UIAF, DIJIN, GAULA, bancos.", paraque:"Desmantelar redes transnacionales y urbanas de usura criminal.", metas:"2.000 capturas. 150 estructuras neutralizadas. Gota a gota urbano –60%." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 3
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 3 ══════
   {
     num: 3,
     titulo: "Recuperación del control territorial y estabilización de áreas críticas",
     tareas: [
       {
         letra: "a",
-        desc: "Definir áreas críticas, priorizar el esfuerzo militar y policial, y establecer mecanismos interinstitucionales de intervención territorial.",
+        desc: "Definir áreas críticas con inteligencia integrada (HUMINT, SIGINT, GEOINT, OSINT) y mapas de calor actualizados.",
+        status: "full",
+        r4tag: ["R1","R2"],
+        nota: "Cubierto en R1 (Acciones 1.1, 1.2 — caracterización de organizaciones, mapas dinámicos) y R2 (Eje 3 — inteligencia avanzada). Bien alineado.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Integración y análisis de inteligencia; fusión de información (HUMINT, SIGINT, GEOINT, OSINT); análisis geoespacial; mapas de calor; evaluación de amenazas y cuadros de situación actualizados.",
-            medios: "Agencias de inteligencia de la Fuerza Pública: Inteligencia Militar, DIPOL, DIJIN; coordinación interinstitucional; plataformas seguras de intercambio; células de análisis regional.",
-            paraque: "Identificar las condiciones más críticas de las regiones; generar mapas de calor y matrices de riesgo; jerarquizar áreas críticas; tomar decisiones para iniciar recuperación territorial con impacto temprano.",
-            metas: "Impacto en recuperación de al menos 2 áreas críticas durante los primeros 100 días. Primer informe de situación nacional como línea base."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Fortalecer el análisis e integración de inteligencia hacia un modelo predictivo; sistema nacional de análisis conjunto; células regionales permanentes; analítica avanzada; evaluación continua del riesgo.",
-            medios: "Capacidades de producción y análisis conjunta, plataformas interoperables FF.MM.–Policía–Fiscalía; formación especializada; infraestructura para un Common Intelligence Picture.",
-            paraque: "Mantener el ímpetu de las operaciones militares y policiales; evitar que los GAO recuperen espacios o capacidades; sostener una ofensiva institucional informada por inteligencia precisa.",
-            metas: "1er año: 30% de avance. 2do año: 50%. 3er año: 70% de recuperación territorial."
-          }
+          { cuando:"T1·100 días", como:"Fusión de inteligencia HUMINT/SIGINT/GEOINT/OSINT; mapas de calor; matrices de riesgo; jerarquizar áreas críticas.", medios:"Inteligencia Militar, DIPOL, DIJIN; plataformas seguras; células de análisis regional.", paraque:"Identificar condiciones más críticas; tomar decisiones para inicio de recuperación territorial.", metas:"Impacto en al menos 2 áreas críticas. Primer informe de situación nacional." },
+          { cuando:"T2·Resto período", como:"Modelo predictivo de inteligencia; células regionales permanentes; analítica avanzada; evaluación continua.", medios:"Capacidades conjuntas FF.MM.–Policía–Fiscalía; formación especializada.", paraque:"Mantener ímpetu de operaciones; evitar reconfiguración de GAO.", metas:"1er año: 30% avance. 2do: 50%. 3er: 70% recuperación territorial." }
         ]
       },
       {
         letra: "b",
-        desc: "Desarrollar campañas militares y operaciones policiales, de manera conjunta y coordinada.",
+        desc: "Campañas militares y operaciones policiales conjuntas y coordinadas contra GAO.",
+        status: "full",
+        r4tag: ["R2","R4"],
+        nota: "Cubierto en R2 (Eje 3) y R4 (Eje 8 — Restablecimiento del control territorial). Las acciones 8.1, 8.4 y 8.7 son equivalentes.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Operaciones conjuntas focalizadas; activación de centros interagenciales; golpes de precisión contra GAO; uso intensivo de inteligencia; patrullajes combinados; control territorial dinámico; neutralización de estructuras de mando, logística y finanzas.",
-            medios: "FF.MM., Policía Nacional; decreto presidencial de coordinación operacional; capacidades de inteligencia DIJIN–DIPOL–Inteligencia Militar; apoyo misional de la Fiscalía.",
-            paraque: "Recuperar la iniciativa y reducir la libertad de acción de los GAO; alterar su ritmo operacional; debilitar su capacidad ofensiva; generar condiciones iniciales para la recuperación territorial.",
-            metas: "Impacto verificable en índices de violencia armada en al menos 2 áreas críticas: disminución de homicidios, ataques, extorsión y restricciones a la movilidad."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Campañas sostenidas; control de corredores estratégicos; presión operacional permanente; presencia mantenida que impida la reconfiguración de los GAO; operaciones que combinan control territorial, aseguramiento de vías y neutralización de economías ilícitas.",
-            medios: "Unidades conjuntas; Grupos Especiales de la PONAL; coordinación MinDefensa–MinInterior–Fiscalía; fuerzas especializadas con alta movilidad e inteligencia focalizada.",
-            paraque: "Asegurar el control territorial y desarticular las estructuras de los GAO afectando centros de gravedad: finanzas, reclutamiento, logística y control social.",
-            metas: "Presencia estatal efectiva en el 70% de los municipios priorizados; avance significativo en proyectos productivos e infraestructura para consolidar la estabilización."
-          }
+          { cuando:"T1·100 días", como:"Operaciones conjuntas focalizadas; centros interagenciales; golpes de precisión contra GAO; control territorial dinámico.", medios:"FF.MM., Policía; decreto presidencial; capacidades DIJIN–DIPOL–Inteligencia Militar.", paraque:"Recuperar iniciativa y reducir libertad de acción de GAO.", metas:"Reducción de homicidios, ataques y extorsión en al menos 2 áreas críticas." },
+          { cuando:"T2·Resto período", como:"Campañas sostenidas; control de corredores estratégicos; operaciones que combinan control territorial y economías ilícitas.", medios:"Unidades conjuntas; Grupos Especiales PONAL; MinDefensa–MinInterior–Fiscalía.", paraque:"Asegurar control territorial y desarticular GAO afectando centros de gravedad.", metas:"Presencia estatal en 70% de municipios priorizados." }
         ]
       },
       {
         letra: "c",
-        desc: "Fortalecer la presencia integral del Estado para la estabilización de los territorios.",
+        desc: "Presencia integral del Estado para la estabilización: salud, educación, justicia, protección social en territorios recuperados.",
+        status: "full",
+        r4tag: ["R3","R4"],
+        nota: "Cubierto en R3 (Acciones 4.1, 4.5) y R4 (Eje 8). Las brigadas de acción integral de las 4R corresponden a este modelo.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Acción unificada y misiones integrales rápidas; despliegue de equipos interagenciales territoriales articulados con la Fuerza Pública y entidades civiles; atención de brechas urgentes en salud, educación, protección a la niñez y justicia local; jornadas simultáneas de servicios del Estado.",
-            medios: "MinInterior, DPS, MinSalud, MinEducación, ICBF, Fiscalía, FF.MM., PONAL bajo decreto de presencia integral; recursos de regalías y presupuestos de emergencia.",
-            paraque: "Reducir los vacíos institucionales aprovechados por grupos armados y economías ilícitas; generar confianza temprana entre la población mediante acciones visibles y efectivas del Estado.",
-            metas: "Presencia integral en municipios mayormente afectados; incremento medible de servicios básicos activos (salud, educación, justicia, protección social)."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Acción unificada sostenida; centros de gobernanza territorial que integran seguridad, justicia, desarrollo económico y protección social; proyectos productivos; infraestructura social y obras estratégicas que generen alternativas económicas legales.",
-            medios: "DNP, MinHacienda, MinAgricultura, MinTransporte, SENA, gobiernos locales, cooperación internacional; fondos PDET; recursos del CONPES de Estabilización.",
-            paraque: "Estabilizar el territorio con institucionalidad permanente; reemplazar la influencia de grupos armados con servicios del Estado, oportunidades económicas y justicia accesible.",
-            metas: "Presencia estatal efectiva en el 70% de municipios priorizados; proyectos productivos, obras de infraestructura comunitaria y mejoras en conectividad con impactos sostenibles."
-          }
+          { cuando:"T1·100 días", como:"Acción unificada; despliegue de equipos interagenciales territoriales; atención en salud, educación y justicia local.", medios:"MinInterior, DPS, MinSalud, MinEducación, ICBF, Fiscalía, FF.MM.", paraque:"Reducir vacíos institucionales aprovechados por grupos armados.", metas:"Presencia integral en municipios más afectados; servicios básicos activos." },
+          { cuando:"T2·Resto período", como:"Centros de gobernanza territorial integrando seguridad, justicia, desarrollo y protección social.", medios:"DNP, MinHacienda, MinAgricultura, MinTransporte, SENA, cooperación internacional.", paraque:"Estabilizar territorio con institucionalidad permanente.", metas:"Presencia estatal en 70% de municipios priorizados; proyectos productivos e infraestructura." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 4
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 4 ══════
   {
     num: 4,
     titulo: "Respuesta integral contra el narcotráfico",
     tareas: [
-      {
-        letra: "a",
-        desc: "Reducir el número de hectáreas sembradas con hoja de coca.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Implementar el Plan Nacional de Reducción de Cultivos (PNRC) en zonas priorizadas; erradicación manual con seguridad reforzada; sustitución inmediata en zonas accesibles; bloqueo logístico y financiero de estructuras responsables.",
-            medios: "FF.MM., Policía Antinarcóticos, MinDefensa, MinInterior, DNP, alcaldías; inteligencia territorial; logística rural.",
-            paraque: "Reducir la expansión cocalera y recuperar el control estatal.",
-            metas: "30.000 ha intervenidas. Formulación del plan de erradicación de cultivos ilícitos."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Implementar el Modelo Integral de Reducción Sostenida (MIRS): intervención territorial, sustitución escalonada, seguridad rural permanente y control de insumos.",
-            medios: "FF.MM., Policía Nacional, MinAgricultura, DPS, alcaldías; cooperación internacional; vigilancia aérea.",
-            paraque: "Reducir de manera sostenida la presencia de cultivos ilícitos.",
-            metas: "Disminución a 50.000 hectáreas de cultivos al año 2030."
-          }
-        ]
-      },
-      {
-        letra: "b",
-        desc: "Desmantelar las redes y estructuras del narcotráfico.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Accionar el Dispositivo Nacional de Desarticulación (DND) contra eslabones críticos: laboratorios, corredores de movilidad y mandos medios; operaciones coordinadas FF.MM.–Policía–Fiscalía.",
-            medios: "DIJIN, DIRAN, FF.MM., Fiscalía, inteligencia conjunta; monitoreo aéreo.",
-            paraque: "Afectar la capacidad operativa de GAO y GDO.",
-            metas: "50 estructuras afectadas. 200 laboratorios destruidos."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Desmantelamiento sostenido por eslabones de cadena (producción–transporte–finanzas–exportación); cooperación internacional operativa; golpes simultáneos tipo acción unificada.",
-            medios: "FF.MM., Fiscalía, UIAF, Policía, agencias internacionales; inteligencia técnica.",
-            paraque: "Debilitar estructuralmente las redes narcotraficantes.",
-            metas: "200 estructuras desmanteladas. 70% de reducción en capacidad logística regional."
-          }
-        ]
-      },
-      {
-        letra: "c",
-        desc: "Efectuar desarrollo alternativo sostenible en los territorios afectados por cultivos ilícitos.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Activar el Plan de Transición Productiva Inmediata (PTPI): ingresos temporales, asistencia técnica, mercados asegurados; coordinación con alcaldías y gobernaciones.",
-            medios: "MinAgricultura, DPS, Agencia de Renovación del Territorio (ART), alcaldías; cooperación internacional; sector privado.",
-            paraque: "Evitar la resiembra y generar alternativas inmediatas.",
-            metas: "20.000 familias vinculadas. 3.000 proyectos productivos iniciados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Crear y consolidar el Programa Nacional de Economías Lícitas (PRONEL): infraestructura rural, compras públicas, créditos y cadenas de valor, con sostenibilidad ambiental.",
-            medios: "MinAgricultura, DNP, DPS, sector privado, cooperación internacional.",
-            paraque: "Generar sustitución estable y competitiva.",
-            metas: "150.000 familias vinculadas. 12.000 proyectos productivos consolidados."
-          }
-        ]
-      },
-      {
-        letra: "d",
-        desc: "Fortalecer la cooperación internacional en la lucha contra el narcotráfico.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear/proponer una Alianza Internacional contra el Narcotráfico (AINA) con EE.UU., UE y países vecinos para intercambio de inteligencia y operaciones conjuntas.",
-            medios: "Cancillería, MinDefensa, FF.MM., Policía Nacional, agencias internacionales.",
-            paraque: "Aumentar la capacidad operativa y de inteligencia contra el narcotráfico transnacional.",
-            metas: "10 operaciones binacionales. 5 acuerdos de cooperación renovados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Consolidar alianzas estratégicas para control marítimo, lavado de activos, interdicción aérea y desmantelamiento transnacional; crear centros binacionales.",
-            medios: "Cancillería, FF.MM., Armada Nacional, Policía Nacional, cooperación internacional.",
-            paraque: "Reducir la exportación de cocaína y la capacidad transnacional del narcotráfico.",
-            metas: "+40 operaciones multinacionales. Reducción del 50% del flujo hacia puertos y fronteras."
-          }
-        ]
-      },
-      {
-        letra: "e",
-        desc: "Poner en marcha una ofensiva contundente contra el microtráfico.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Intervención en 200 puntos críticos: desmantelar expendios, capturar microestructuras, bloquear flujos financieros y recuperar entornos escolares.",
-            medios: "Policía Nacional, Fiscalía, alcaldías, GAULA, DIJIN; tecnología, inteligencia urbana.",
-            paraque: "Afectar la oferta criminal y reducir la presión sobre jóvenes.",
-            metas: "200 expendios cerrados. 80 microestructuras desmanteladas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Estrategia urbana sostenida con prevención escolar, control territorial, articulación con salud y educación; crear zonas de protección juvenil.",
-            medios: "Policía Nacional, MinInterior, MinEducación, MinSalud, alcaldías; sistemas urbanos de datos.",
-            paraque: "Reducir la demanda y la oferta en áreas urbanas críticas.",
-            metas: "Microtráfico –50%. 1.000 entornos escolares protegidos."
-          }
-        ]
-      },
-      {
-        letra: "f",
-        desc: "Intensificar la persecución al lavado de activos.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear la Ruta Nacional de Persecución Financiera (RNPF): trazabilidad del dinero, congelamiento de cuentas, ocupación ágil de bienes.",
-            medios: "UIAF, Fiscalía, DIJIN, DIAN, SuperSociedades, bancos.",
-            paraque: "Afectar la base económica del narcotráfico.",
-            metas: "$500.000 millones congelados. 150 bienes ocupados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Especialización financiera territorial; cooperación internacional; judicialización por lavado, concierto y financiación criminal; observatorio nacional de flujos ilícitos.",
-            medios: "UIAF, Fiscalía, DIAN, bancos, cooperación internacional.",
-            paraque: "Desmontar las estructuras financieras del narcotráfico.",
-            metas: "$3 billones afectados. 700 bienes ocupados. 300 condenas por LA/FT."
-          }
-        ]
-      },
+      { letra:"a", desc:"Reducir hectáreas de coca: Plan Nacional de Reducción de Cultivos (PNRC) con erradicación manual y sustitución.", status:"full", r4tag:["R1","R3"], nota:"Cubierto en R1 (Acción 1.3) y R3 (Acción 4.3). Victoria temprana VT-11 de las 4R incluye erradicación de 1.830 ha.", filas:[{cuando:"T1·100 días",como:"PNRC en zonas priorizadas; erradicación manual con seguridad reforzada; sustitución inmediata.",medios:"FF.MM., Policía Antinarcóticos, MinInterior, DNP.",paraque:"Reducir expansión cocalera y recuperar control estatal.",metas:"30.000 ha intervenidas."},{cuando:"T2·Resto período",como:"Modelo Integral de Reducción Sostenida (MIRS): intervención territorial, sustitución escalonada, control de insumos.",medios:"FF.MM., Policía, MinAgricultura, cooperación internacional.",paraque:"Reducir cultivos ilícitos de forma sostenida.",metas:"50.000 hectáreas al año 2030."}] },
+      { letra:"b", desc:"Desmantelar redes y estructuras del narcotráfico (Dispositivo Nacional de Desarticulación — DND).", status:"full", r4tag:["R1","R4"], nota:"Cubierto en R1 (Acciones 1.3, 1.2) y victorias tempranas VT-8, VT-9 de las 4R.", filas:[{cuando:"T1·100 días",como:"Accionar DND contra laboratorios, corredores y mandos medios.",medios:"DIJIN, DIRAN, FF.MM., Fiscalía.",paraque:"Afectar capacidad operativa de GAO y GDO.",metas:"50 estructuras afectadas. 200 laboratorios destruidos."},{cuando:"T2·Resto período",como:"Desmantelamiento sostenido por eslabones de cadena con cooperación internacional.",medios:"FF.MM., Fiscalía, UIAF, agencias internacionales.",paraque:"Debilitar estructuralmente redes narcotraficantes.",metas:"200 estructuras desmanteladas. –70% capacidad logística regional."}] },
+      { letra:"c", desc:"Desarrollo alternativo sostenible: PRONEL — Programa Nacional de Economías Lícitas.", status:"partial", r4tag:["R3"], nota:"Cubierto parcialmente en R3 (Acción 4.3 — sustitución inteligente). Pinzón suma el PRONEL con compras públicas, créditos y cadenas de valor con mercados garantizados. Enriquecer Acción 4.3 con el modelo PRONEL.", filas:[{cuando:"T1·100 días",como:"Plan de Transición Productiva Inmediata (PTPI): ingresos temporales, asistencia técnica, mercados asegurados.",medios:"MinAgricultura, DPS, ART, cooperación internacional.",paraque:"Evitar la resiembra y generar alternativas inmediatas.",metas:"20.000 familias vinculadas. 3.000 proyectos productivos iniciados."},{cuando:"T2·Resto período",como:"PRONEL: infraestructura rural, compras públicas, créditos y cadenas de valor.",medios:"MinAgricultura, DNP, DPS, sector privado.",paraque:"Generar sustitución estable y competitiva.",metas:"150.000 familias vinculadas. 12.000 proyectos productivos consolidados."}] },
+      { letra:"d", desc:"Cooperación internacional contra narcotráfico: Alianza Internacional contra el Narcotráfico (AINA).", status:"full", r4tag:["R1","R2"], nota:"Cubierto en R1 (Acción 1.7 y 1.10) y R2 (Acción 3.3 Plan Colombia 2.0, 3.9 convenios estratégicos). Bien alineado.", filas:[{cuando:"T1·100 días",como:"Crear AINA con EE.UU., UE y países vecinos para intercambio de inteligencia y operaciones conjuntas.",medios:"Cancillería, MinDefensa, FF.MM., Policía, agencias internacionales.",paraque:"Aumentar capacidad operativa e inteligencia contra narcotráfico transnacional.",metas:"10 operaciones binacionales. 5 acuerdos renovados."},{cuando:"T2·Resto período",como:"Alianzas estratégicas para control marítimo, lavado de activos, interdicción aérea; centros binacionales.",medios:"Cancillería, FF.MM., Armada, Policía.",paraque:"Reducir exportación de cocaína y capacidad transnacional.",metas:"+40 operaciones multinacionales. –50% flujo hacia puertos y fronteras."}] },
+      { letra:"e", desc:"Ofensiva contundente contra el microtráfico en 200 puntos críticos (expendios, microestructuras).", status:"full", r4tag:["R3","R4"], nota:"Cubierto en R3 (Acción 5.6) y victorias tempranas VT-6 de las 4R (350 puntos de venta cerrados, 1.000 capturas). Bien alineado.", filas:[{cuando:"T1·100 días",como:"Intervención en 200 puntos críticos; desmantelar expendios; capturar microestructuras; recuperar entornos escolares.",medios:"Policía, Fiscalía, alcaldías, GAULA, DIJIN.",paraque:"Afectar oferta criminal y reducir presión sobre jóvenes.",metas:"200 expendios cerrados. 80 microestructuras desmanteladas."},{cuando:"T2·Resto período",como:"Estrategia urbana sostenida con prevención escolar y articulación con salud y educación.",medios:"Policía, MinInterior, MinEducación, alcaldías.",paraque:"Reducir demanda y oferta en áreas urbanas críticas.",metas:"Microtráfico –50%. 1.000 entornos escolares protegidos."}] },
+      { letra:"f", desc:"Persecución al lavado de activos: Ruta Nacional de Persecución Financiera (RNPF).", status:"full", r4tag:["R1"], nota:"Cubierto en R1 (Acción 1.4 — UIAF, trazabilidad, extinción de dominio) y victorias tempranas. Bien alineado.", filas:[{cuando:"T1·100 días",como:"Crear RNPF: trazabilidad del dinero, congelamiento de cuentas, ocupación ágil de bienes.",medios:"UIAF, Fiscalía, DIJIN, DIAN, SuperSociedades, bancos.",paraque:"Afectar base económica del narcotráfico.",metas:"$500.000M congelados. 150 bienes ocupados."},{cuando:"T2·Resto período",como:"Especialización financiera territorial; cooperación internacional; observatorio de flujos ilícitos.",medios:"UIAF, Fiscalía, DIAN, bancos.",paraque:"Desmontar estructuras financieras del narcotráfico.",metas:"$3 billones afectados. 700 bienes ocupados. 300 condenas."}] },
       {
         letra: "g",
-        desc: "Implementar un enfoque integral del Estado que articule acciones en seguridad, justicia, salud, educación y desarrollo social para prevenir y reducir el consumo y combatir el tráfico de drogas.",
+        desc: "Sistema Integral Nacional de Drogas (SINDROG): coordinación seguridad–salud–justicia–educación para prevención y reducción del consumo.",
+        status: "no",
+        r4tag: ["R3","NUEVO EJE"],
+        nota: "NO EXISTE como sistema articulado en las 4R. El SINDROG es un enfoque intersectorial de salud pública + seguridad ausente en las 4R. Incorporar como nueva acción en Eje 5 (R3 — Seguridad Ciudadana): 'Sistema integral de atención al consumo de drogas'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear el Sistema Integral Nacional de Drogas (SINDROG): coordinación seguridad–salud–justicia–educación–desarrollo; prevención temprana en jóvenes; redes comunitarias.",
-            medios: "MinSalud, MinEducación, MinInterior, Policía Nacional, ICBF, DPS.",
-            paraque: "Unificar la respuesta estatal y evitar enfoques fragmentados.",
-            metas: "SINDROG operativo en 60 municipios. 50.000 jóvenes beneficiados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Programas de prevención universal, selectiva e indicada; articulación con justicia restaurativa; Centros Integrales de Tratamiento; reducción de oferta y demanda urbana.",
-            medios: "MinSalud, MinEducación, alcaldías, entidades sociales, cooperación internacional.",
-            paraque: "Reducir el consumo problemático y la vulnerabilidad juvenil.",
-            metas: "Consumo problemático –30%. 200.000 jóvenes atendidos. 200 centros de apoyo integrados."
-          }
+          { cuando:"T1·100 días", como:"Crear SINDROG: coordinación seguridad–salud–justicia–educación; prevención temprana en jóvenes; redes comunitarias.", medios:"MinSalud, MinEducación, MinInterior, Policía, ICBF, DPS.", paraque:"Unificar respuesta estatal y evitar enfoques fragmentados.", metas:"SINDROG en 60 municipios. 50.000 jóvenes beneficiados." },
+          { cuando:"T2·Resto período", como:"Programas de prevención universal, selectiva e indicada; Centros Integrales de Tratamiento; reducción de oferta y demanda.", medios:"MinSalud, MinEducación, alcaldías, entidades sociales, cooperación.", paraque:"Reducir consumo problemático y vulnerabilidad juvenil.", metas:"Consumo problemático –30%. 200.000 jóvenes atendidos. 200 centros de apoyo." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 5
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 5 ══════
   {
     num: 5,
     titulo: "Interdicción al crimen organizado y las economías ilícitas",
     tareas: [
-      {
-        letra: "a",
-        desc: "Desarrollar operaciones ofensivas contra la delincuencia organizada transnacional (DOT), grupos armados organizados (GAO), grupos de delincuencia organizada (GDO) y delincuencia común organizada (DCO).",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Priorizar 60 áreas estratégicas y corredores del crimen organizado; operaciones coordinadas FF.MM.–Policía Nacional–Fiscalía contra mandos, estructuras y capacidades logísticas de DOT, GAO, GDO y DCO.",
-            medios: "FF.MM., Policía Nacional, Fiscalía, inteligencia conjunta, MinDefensa, MinInterior.",
-            paraque: "Golpear la capacidad operativa inmediata del crimen organizado.",
-            metas: "40 estructuras degradadas. 20 cabecillas capturados/neutralizados. 100 corredores de movilidad intervenidos."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Operaciones sostenidas por «teatros operacionales» integrando control territorial, inteligencia, justicia y acción estatal en zonas críticas.",
-            medios: "FF.MM., Policía Nacional, Fiscalía, gobernaciones, alcaldías.",
-            paraque: "Desarticular de manera progresiva las capacidades militares y territoriales de GAO, GDO y DCO.",
-            metas: "150 estructuras desmanteladas. 70% de reducción en presencia de GAO/GDO en áreas priorizadas."
-          }
-        ]
-      },
-      {
-        letra: "b",
-        desc: "Articular esfuerzos contra las redes del crimen organizado y sus finanzas a través de Acción Unificada y Gestión Asociada.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Instalar el Mecanismo de Acción Unificada contra el Crimen Organizado (MACO) que articule operaciones, investigación penal y persecución financiera en 20 nodos regionales.",
-            medios: "Fiscalía, Policía Nacional, FF.MM., UIAF, DIAN, SuperSociedades, MinInterior.",
-            paraque: "Coordinar una ofensiva simultánea contra estructuras criminales y sus finanzas.",
-            metas: "20 nodos MACO operando. 100 investigaciones integrales abiertas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Gestión asociada permanente entre nación y territorios; protocolos estándar de intervención integral; SINISEC como plataforma común.",
-            medios: "Fiscalía, DNP, gobernaciones, alcaldías, entidades de control.",
-            paraque: "Reducir la capacidad de recomposición del crimen organizado.",
-            metas: "500 investigaciones complejas completadas. $4 billones en activos criminales afectados."
-          }
-        ]
-      },
-      {
-        letra: "c",
-        desc: "Golpear las economías ilícitas: minería ilegal, contrabando, ciberdelito, tráfico de armas, trata de personas, tráfico de migrantes y todos los delitos conexos.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Focalizar 30 subregiones críticas; operaciones simultáneas contra minería ilegal, contrabando y tráfico de armas; control en pasos fronterizos, puertos, corredores logísticos y plataformas digitales.",
-            medios: "FF.MM., Policía Nacional, DIAN, Fiscalía, Migración Colombia, MinAmbiente, MinComercio.",
-            paraque: "Afectar las principales fuentes de financiación de las economías ilícitas.",
-            metas: "200 minas ilegales intervenidas. 50 depósitos de contrabando desmantelados. 10 redes de tráfico de armas neutralizadas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Estrategia de interdicción integral de economías ilícitas con control aduanero reforzado, trazabilidad de mercancías, investigación financiera y cooperación internacional en ciberdelito, trata y tráfico de migrantes.",
-            medios: "DIAN, UIAF, Policía Nacional, FF.MM., Cancillería, agencias internacionales.",
-            paraque: "Reducir sostenidamente la rentabilidad de las economías ilícitas y su capacidad de expansión.",
-            metas: "500 minas ilegales clausuradas. 100 redes de contrabando y ciberdelito desmanteladas. 50 redes de trata y tráfico de migrantes judicializadas."
-          }
-        ]
-      },
+      { letra:"a", desc:"Operaciones ofensivas contra DOT, GAO, GDO y DCO en 60 áreas estratégicas.", status:"full", r4tag:["R2","R4"], nota:"Cubierto en R2 (Eje 3) y R4 (Eje 8 — Restablecimiento territorial). Bien alineado.", filas:[{cuando:"T1·100 días",como:"Operaciones coordinadas FF.MM.–Policía–Fiscalía contra mandos, estructuras y logística.",medios:"FF.MM., Policía, Fiscalía, inteligencia conjunta.",paraque:"Golpear capacidad operativa inmediata del crimen organizado.",metas:"40 estructuras degradadas. 20 cabecillas capturados."},{cuando:"T2·Resto período",como:"Operaciones sostenidas por 'teatros operacionales' integrando control territorial, inteligencia y justicia.",medios:"FF.MM., Policía, Fiscalía, gobernaciones.",paraque:"Desarticular progresivamente capacidades militares y territoriales.",metas:"150 estructuras desmanteladas."}] },
+      { letra:"b", desc:"Mecanismo de Acción Unificada contra el Crimen Organizado (MACO) en 20 nodos regionales.", status:"partial", r4tag:["R1","R4"], nota:"Las 4R tienen coordinación interinstitucional general pero el MACO como mecanismo formal con 20 nodos regionales y gestión asociada permanente es más específico. Enriquecer Eje 7 (R4) con la arquitectura del MACO.", filas:[{cuando:"T1·100 días",como:"Instalar MACO que articule operaciones, investigación penal y persecución financiera en 20 nodos regionales.",medios:"Fiscalía, Policía, FF.MM., UIAF, DIAN.",paraque:"Coordinar ofensiva simultánea contra estructuras criminales y sus finanzas.",metas:"20 nodos MACO operando. 100 investigaciones integrales abiertas."},{cuando:"T2·Resto período",como:"Gestión asociada permanente; protocolos estándar de intervención integral.",medios:"Fiscalía, DNP, gobernaciones, alcaldías.",paraque:"Reducir capacidad de recomposición del crimen organizado.",metas:"500 investigaciones complejas completadas. $4 billones en activos afectados."}] },
+      { letra:"c", desc:"Golpear economías ilícitas: minería ilegal, contrabando, ciberdelito, tráfico de armas, trata, tráfico de migrantes.", status:"full", r4tag:["R1"], nota:"Cubierto en R1 (Eje 1 Acciones 1.3, 1.5, 1.6) y Eje 2 (Defensa del Patrimonio Natural). Bien alineado.", filas:[{cuando:"T1·100 días",como:"30 subregiones críticas; operaciones simultáneas contra minería, contrabando y tráfico de armas.",medios:"FF.MM., Policía, DIAN, Fiscalía, Migración, MinAmbiente.",paraque:"Afectar principales fuentes de financiación de economías ilícitas.",metas:"200 minas ilegales intervenidas. 50 depósitos de contrabando desmantelados."},{cuando:"T2·Resto período",como:"Estrategia de interdicción integral con control aduanero, trazabilidad, investigación financiera y cooperación.",medios:"DIAN, UIAF, Policía, FF.MM., Cancillería, agencias internacionales.",paraque:"Reducir rentabilidad de economías ilícitas.",metas:"500 minas clausuradas. 100 redes de contrabando y ciberdelito."}] },
       {
         letra: "d",
-        desc: "Articular estrategias multisectoriales de protección ambiental para prevenir y combatir la deforestación y contaminación hídrica producidas por economías ilícitas.",
+        desc: "Programa Nacional de Protección Ambiental frente al Crimen Organizado (PROPACE): deforestación y contaminación hídrica.",
+        status: "partial",
+        r4tag: ["R1"],
+        nota: "Cubierto en R1 (Eje 2 — Defensa del Patrimonio Natural, Acciones 2.1 a 2.9). Sin embargo, Pinzón añade el PROPACE con restauración ecológica y justicia ambiental efectiva como componente de largo plazo. Enriquecer Eje 2 con metas de restauración.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Identificar y priorizar 10 «núcleos de deforestación y contaminación» asociados a minería ilegal, cultivos ilícitos y otras economías criminales; intervenciones conjuntas de autoridad ambiental, FF.MM., Policía y Fiscalía.",
-            medios: "MinAmbiente, ANLA, Parques Nacionales, FF.MM., Policía Nacional, Fiscalía, autoridades ambientales regionales.",
-            paraque: "Detener el avance de la deforestación y la contaminación hídrica vinculadas al crimen organizado.",
-            metas: "10 núcleos de deforestación intervenidos. 500 dragas y maquinaria ilegal inmovilizadas/destruidas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Implementar el Programa Nacional de Protección Ambiental frente al Crimen Organizado (PROPACE): restauración ecológica, control permanente, alternativas productivas lícitas y justicia ambiental efectiva.",
-            medios: "MinAmbiente, MinAgricultura, DPS, FF.MM., Policía Nacional, autoridades ambientales, cooperación internacional.",
-            paraque: "Reducir el daño ambiental estructural causado por economías ilícitas y restablecer servicios ecosistémicos clave.",
-            metas: "Deforestación –40% en zonas priorizadas. Recuperación de 500.000 ha intervenidas. 200 sentencias por delitos ambientales ligados a crimen organizado."
-          }
+          { cuando:"T1·100 días", como:"Identificar 10 núcleos de deforestación y contaminación; intervenciones conjuntas ambientales, FF.MM., Policía y Fiscalía.", medios:"MinAmbiente, ANLA, Parques Nacionales, FF.MM., Fiscalía.", paraque:"Detener avance de deforestación y contaminación ligadas al crimen.", metas:"10 núcleos intervenidos. 500 dragas inmovilizadas/destruidas." },
+          { cuando:"T2·Resto período", como:"PROPACE: restauración ecológica, control permanente, alternativas productivas y justicia ambiental.", medios:"MinAmbiente, MinAgricultura, FF.MM., autoridades ambientales.", paraque:"Reducir daño ambiental estructural por economías ilícitas.", metas:"Deforestación –40% en zonas priorizadas. 500.000 ha recuperadas." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 6
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 6 ══════
   {
     num: 6,
     titulo: "Recuperación de las capacidades esenciales de la Fuerza Pública",
     tareas: [
-      {
-        letra: "a",
-        desc: "Aseguramiento de la seguridad jurídica para la actuación de la Fuerza Pública.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Decreto presidencial que unifique y actualice las reglas de uso de la fuerza (día 30); directivas presidenciales y ministeriales sobre seguridad jurídica (día 45); Mesa Interinstitucional de Seguridad Jurídica; capacitar 15.000 uniformados; asignar defensa jurídica al 100% de los uniformados con procesos activos; instalar Unidad Especializada en la Fiscalía con 20 fiscales; entregar 2.000 bodycams.",
-            medios: "Facultades presidenciales; coordinación normativa interministerial; actualización de asesores jurídicos operacionales; equipos jurídicos de alto nivel; Fondo de defensa jurídica.",
-            paraque: "Aumentar la eficacia de las operaciones; proteger a los uniformados de la judicialización injusta; mejorar la moral combativa; fortalecer la protección de derechos humanos; impedir que grupos ilegales utilicen vacíos jurídicos para debilitar al Estado.",
-            metas: "Decreto Único emitido antes del día 30. 3 directivas publicadas antes del día 45. 15.000 uniformados capacitados. 100% con defensa jurídica asignada. Unidad Fiscalía con equipo base de 20 fiscales."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Aprobar la Ley de Seguridad Jurídica Operacional; actualizar el Código Penal Militar; reforma a la Ley de Orden Público; crear capacitación formal en Derecho Operacional; fortalecer la Unidad Especializada en la Fiscalía; doctrina única de uso de la fuerza; Mesa Permanente de Seguridad Jurídica.",
-            medios: "Trámite legislativo; actualización permanente de decretos y directivas; fortalecimiento de la Justicia Penal Militar; formación continua; evidencia digital; Fondo Nacional de Defensa Jurídica.",
-            paraque: "Construir un marco jurídico estructural que respalde operaciones legítimas y genere confianza permanente en el personal.",
-            metas: "Reducción de la judicialización injusta en 45%. Marco legal de seguridad jurídica aprobado e implementado."
-          }
-        ]
-      },
-      {
-        letra: "b",
-        desc: "Incremento del pie de fuerza, incluyendo el fortalecimiento de la formación y el entrenamiento.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Aprobar el Plan de Expansión del Pie de Fuerza (semana 1–4); abrir 15.000–20.000 cupos de ingreso (semana 2–10); recuperar personal no reemplazado; reorganización interna para liberar personal de lo administrativo a lo operativo; Programa Nacional de Instructores; financiamiento asegurado.",
-            medios: "Decreto presidencial de urgencia operacional; ajuste a manuales de funciones; directivas del MinDefensa; CONPES o documento técnico-fiscal; adición presupuestal inicial; expansión de escuelas.",
-            paraque: "Recuperar el control territorial perdido; reconstruir la capacidad de maniobra y rotación; especializar unidades; fortalecer la disuasión del Estado; sostener simultáneamente operaciones urbanas y rurales.",
-            metas: "Plan de Expansión aprobado en día 30. 15.000–20.000 cupos abiertos. Recuperación de 2.000–5.000 efectivos. Liberación de 1.000–3.000 policías/militares para funciones operativas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Expansión sostenida del pie de fuerza; fortalecimiento estructural de la formación y el entrenamiento; modernización de la estructura de mando y despliegue; infraestructura, logística y tecnología; reforma normativa y presupuesto multianual.",
-            medios: "Incorporaciones escalonadas; ampliación y modernización de escuelas de formación; simulación tecnológica de alto nivel; digitalización de procesos de ingreso, ascenso y retiro.",
-            paraque: "Asegurar entrenamiento real sin abandonar zonas críticas; mantener el talento humano; reconstruir la capacidad logística.",
-            metas: "Incorporación anual de 30.000–40.000 nuevos efectivos. Deserción –30%. Retención del talento +15%. Capacidad formativa +45–50%."
-          }
-        ]
-      },
+      { letra:"a", desc:"Seguridad jurídica para la actuación de la Fuerza Pública: Decreto Único, reglas de uso de la fuerza, bodycams, Unidad en Fiscalía.", status:"full", r4tag:["R2"], nota:"Cubierto ampliamente en R2 (Acciones 3.4 y Proceso Orientador 2C). Las 4R hacen de la seguridad jurídica un principio rector.", filas:[{cuando:"T1·100 días",como:"Decreto presidencial que unifique reglas de uso de la fuerza; directivas de seguridad jurídica; 15.000 uniformados capacitados; 2.000 bodycams.",medios:"Facultades presidenciales; coordinación normativa; Fondo de defensa jurídica.",paraque:"Aumentar eficacia de operaciones; proteger uniformados de judicialización injusta.",metas:"Decreto emitido día 30. 15.000 capacitados. 100% con defensa asignada."},{cuando:"T2·Resto período",como:"Ley de Seguridad Jurídica Operacional; actualizar Código Penal Militar; doctrina única de uso de la fuerza.",medios:"Trámite legislativo; Justicia Penal Militar; Fondo Nacional de Defensa Jurídica.",paraque:"Construir marco jurídico estructural que respalde operaciones legítimas.",metas:"Judicialización injusta –45%. Marco legal aprobado."}] },
+      { letra:"b", desc:"Incremento del pie de fuerza (15.000–40.000/año) con fortalecimiento de formación y entrenamiento.", status:"full", r4tag:["R2"], nota:"Cubierto en R2 (Acción 3.1 — Plan 30-30). Bien alineado con el objetivo numérico.", filas:[{cuando:"T1·100 días",como:"Aprobar Plan de Expansión; abrir 15.000–20.000 cupos; reorganización interna para liberar operativos.",medios:"Decreto presidencial; ajuste manuales; expansión de escuelas.",paraque:"Recuperar control territorial; reconstruir capacidad de maniobra.",metas:"Plan aprobado día 30. 15.000–20.000 cupos abiertos."},{cuando:"T2·Resto período",como:"Expansión sostenida; modernización de formación; estructura de mando; infraestructura y tecnología.",medios:"Incorporaciones escalonadas; simulación tecnológica; digitalización.",paraque:"Mantener talento humano; reconstruir capacidad logística.",metas:"30.000–40.000 nuevos efectivos/año. Deserción –30%."}] },
       {
         letra: "c",
-        desc: "Transformación del sistema de inteligencia de la Fuerza Pública.",
+        desc: "Transformación del sistema de inteligencia: Plan Maestro de Inteligencia (PMI) y Sistema Integrado de Inteligencia Nacional (SIIN).",
+        status: "partial",
+        r4tag: ["R1","R2"],
+        nota: "Cubierto en R1 (Acción 1.9 — reestructurar Plan Nacional de Inteligencia) y R2 (Eje 3 — inteligencia avanzada). Pinzón añade el PMI con pruebas de confiabilidad del personal y el SIIN con interoperabilidad total. Enriquecer Acciones 1.9 y 3.2.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Diagnóstico técnico-operacional del sistema de inteligencia; crear el Comité Interinstitucional de Transformación del Sistema de Inteligencia; elaborar el Plan Maestro de Inteligencia (PMI); revisión jurídica para fortalecer la seguridad jurídica del personal de inteligencia; programa urgente de fortalecimiento de ciberinteligencia; evaluación de confiabilidad del personal en áreas críticas.",
-            medios: "Medios humanos, tecnológicos, institucionales, jurídicos, logísticos y financieros; coordinación con MinDefensa; auditorías externas.",
-            paraque: "Recuperar la capacidad de anticipación del Estado; permitir operaciones más precisas; recuperar el control territorial; proteger a la Fuerza Pública mediante seguridad jurídica basada en mejor inteligencia; integrar esfuerzos dispersos en un sistema unificado.",
-            metas: "Diagnóstico nacional del sistema entregado. Comité Interinstitucional creado y operando. PMI listo para aprobación presidencial. 50% del personal de inteligencia sometido a pruebas de confiabilidad."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Modernización tecnológica integral; crear el Sistema Integrado de Inteligencia Nacional (SIIN); profesionalización profunda del personal; fortalecer la contrainteligencia; blindaje jurídico definitivo; integración de inteligencia militar, policial y financiera.",
-            medios: "Presupuesto plurianual; sistemas de información; formación estratégica de analistas; acuerdos internacionales; infraestructura tecnológica segura.",
-            paraque: "Recuperar la ventaja estratégica del Estado; modernizar capacidades frente a amenazas tecnológicas y transnacionales; guiar la toma de decisiones del nivel estratégico.",
-            metas: "100% de las agencias interoperando bajo el SIIN. Renovación del 70% del hardware y software. Duplicar personal especializado en ciberinteligencia. Incremento del 40% en producción de inteligencia estratégica. Infiltración e incidentes de corrupción –50%."
-          }
+          { cuando:"T1·100 días", como:"Diagnóstico técnico-operacional del sistema; crear Comité Interinstitucional; PMI; evaluar confiabilidad del personal en áreas críticas.", medios:"Coordinación con MinDefensa; auditorías externas.", paraque:"Recuperar capacidad de anticipación del Estado; integrar esfuerzos dispersos.", metas:"Diagnóstico entregado. Comité creado. PMI listo. 50% del personal en pruebas de confiabilidad." },
+          { cuando:"T2·Resto período", como:"Modernización tecnológica; crear SIIN; profesionalización; blindaje jurídico; integración militar, policial y financiera.", medios:"Presupuesto plurianual; formación estratégica; infraestructura tecnológica.", paraque:"Recuperar ventaja estratégica del Estado frente a amenazas transnacionales.", metas:"100% agencias interoperando. 70% hardware/software renovado. Duplicar personal en ciberinteligencia." }
         ]
       },
       {
         letra: "d",
-        desc: "Fortalecimiento de la Aviación de la Fuerza Pública en sus capacidades distintivas.",
+        desc: "Fortalecimiento de la Aviación de la Fuerza Pública: capacidades ISR, movilidad estratégica y Plan Maestro de Modernización Aérea.",
+        status: "partial",
+        r4tag: ["R2"],
+        nota: "Cubierto en R2 (Acción 3.1 y 3.2 — tecnología y movilidad aérea). Sin embargo, Pinzón desarrolla un Plan Maestro de Aviación específico con modernización de flota, capacidades ISR (Inteligencia, Vigilancia y Reconocimiento) y reducción de aeronaves AOG. Enriquecer Acción 3.2 con este nivel de detalle.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Revisión integral del estado de la aviación; recuperar disponibilidad operativa mínima; reactivar capacidades de movilidad aérea; reforzar componente ISR (Inteligencia, Vigilancia y Reconocimiento); seguridad jurídica y administrativa para el empleo de la aviación; preparar el Plan Maestro de Modernización Aérea.",
-            medios: "Comité interinstitucional de Recuperación de la Aviación; contratación exprés para repuestos críticos; auditorías técnicas; reactivación de convenios de mantenimiento con fabricantes (OEM); sistema unificado de control de flota.",
-            paraque: "Recuperar la ventaja estratégica frente a organizaciones criminales; restablecer la movilidad estratégica y táctica; mejorar la vigilancia y el control del territorio; garantizar apoyo vital a tropas y comunidades.",
-            metas: "100% de la flota diagnosticada. Disponibilidad promedio de la flota +10–15%. Horas de vuelo operativas +20%. Misiones ISR en corredores estratégicos +25%. Plan Maestro de Aviación entregado al presidente."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Modernización integral de la flota; expansión de capacidades ISR y vigilancia del territorio; aumento de la movilidad aérea; fortalecimiento del entrenamiento; infraestructura aeronáutica y logística; integración operacional con inteligencia, interdicción y control territorial.",
-            medios: "Plan Maestro de Aviación 2030; sistema de logística predictiva; programas plurianuales de adquisición; construcción y modernización de hangares; acuerdos de transferencia tecnológica (ToT); simuladores avanzados; red de comunicaciones seguras aeronáuticas.",
-            paraque: "Recuperar la capacidad de interdicción aérea y fluvial; dar soporte a operaciones conjuntas; fortalecer la capacidad disuasiva; soportar la transición tecnológica y el combate moderno.",
-            metas: "Renovación del 40% de la flota operativa. Alistamiento del 70% de la flota. Capacidad ISR actual duplicada. Aeronaves AOG –90%. Interdicciones exitosas +35%. Tiempo de respuesta aérea en zonas críticas reducido de 72h a menos de 24h."
-          }
+          { cuando:"T1·100 días", como:"Revisar estado de aviación; recuperar disponibilidad mínima; reactivar movilidad aérea; reforzar ISR; Plan Maestro.", medios:"Comité de Recuperación de Aviación; contratación exprés para repuestos; reactivación de convenios OEM.", paraque:"Recuperar ventaja estratégica; restablecer movilidad táctica; mejorar vigilancia del territorio.", metas:"100% flota diagnosticada. Disponibilidad +10–15%. Horas de vuelo operativas +20%." },
+          { cuando:"T2·Resto período", como:"Modernización integral; expansión ISR; modernización de la flota; integración con inteligencia e interdicción.", medios:"Plan Maestro de Aviación 2030; programas plurianuales; simuladores; ToT.", paraque:"Recuperar interdicción aérea y fluvial; soportar operaciones conjuntas.", metas:"40% flota renovada. Capacidad ISR duplicada. Tiempo respuesta aérea: 72h → <24h." }
         ]
       },
       {
         letra: "e",
-        desc: "Desarrollar y adquirir tecnología adecuada, moderna e interoperable para la Fuerza Pública.",
+        desc: "Desarrollo y adquisición de tecnología moderna e interoperable para la Fuerza Pública (Estándares de Interoperabilidad Nacional — EIN).",
+        status: "partial",
+        r4tag: ["R2"],
+        nota: "Cubierto en R2 (Acción 3.2 — superioridad tecnológica con IA y Machine Learning). Pinzón va más allá con un diagnóstico técnico completo, PMO de transformación digital, EIN y modelos de compra ágil. Enriquecer Acción 3.2 con la arquitectura de transformación tecnológica.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Diagnóstico técnico completo de necesidades, sistemas y capacidades tecnológicas en todas las Fuerzas; crear la Mesa de Tecnología y Transformación Digital de la Seguridad Nacional; definir Estándares de Interoperabilidad Nacional (EIN); iniciar procesos de compra acelerada de tecnología crítica; instalar PMO para la ejecución de la transformación tecnológica; firmar acuerdos con países aliados.",
-            medios: "Recursos iniciales de inversión rápida; equipos técnicos multidisciplinarios en cada Fuerza; auditoría tecnológica externa; cooperación internacional; herramientas de compra pública ágil.",
-            paraque: "Garantizar superioridad de información y capacidad de decisión; integrar a las Fuerzas y coordinar con agencias civiles; recuperar capacidades esenciales deterioradas; mejorar la seguridad del personal; fortalecer la autonomía estratégica.",
-            metas: "Diagnóstico del 100% del ecosistema tecnológico. Estándares nacionales de interoperabilidad diseñados y aprobados. PMO instalado y hoja de ruta operacional completa."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Renovar y modernizar sistemas tecnológicos clave; fortalecer centros de investigación e innovación de la FFPP; actualizar o adquirir plataformas tecnológicas interoperables; programa de capacitación tecnológica continua; modelo sostenible de mantenimiento y actualización.",
-            medios: "Presupuesto plurianual de modernización; financiación internacional (FMS, créditos blandos); alianzas público-privadas en defensa e innovación; fortalecimiento industrial nacional con transferencia tecnológica.",
-            paraque: "Lograr que la Fuerza Pública cuente con la tecnología necesaria para enfrentar amenazas del siglo XXI, con sostenibilidad y autonomía estratégica creciente.",
-            metas: "Al menos el 60% de los sistemas críticos modernizados o reemplazados. 30% de las plataformas producidas o ensambladas con participación de la industria nacional."
-          }
+          { cuando:"T1·100 días", como:"Diagnóstico técnico de todas las Fuerzas; Mesa de Tecnología; EIN; PMO para ejecución; acuerdos con aliados.", medios:"Equipos técnicos multidisciplinarios; auditoría tecnológica externa; cooperación internacional.", paraque:"Garantizar superioridad de información; integrar Fuerzas; recuperar capacidades deterioradas.", metas:"Diagnóstico 100%. Estándares EIN aprobados. PMO instalado. Hoja de ruta completa." },
+          { cuando:"T2·Resto período", como:"Renovar sistemas clave; fortalecer centros de I+I; actualizar plataformas interoperables; industria nacional.", medios:"Presupuesto plurianual; FMS, créditos blandos; alianzas público-privadas; transferencia tecnológica.", paraque:"Fuerza Pública con tecnología siglo XXI, sostenible y con autonomía estratégica.", metas:"60% de sistemas críticos modernizados. 30% producidos con industria nacional." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 7
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 7 ══════
   {
     num: 7,
     titulo: "Reactivación de la cooperación internacional en seguridad",
     tareas: [
-      {
-        letra: "a",
-        desc: "Reconstruir las alianzas estratégicas con socios clave: Estados Unidos, Israel, OTAN y organismos internacionales de seguridad.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Acción diplomática temprana: declaración conjunta con EE.UU., acercamientos discretos con Israel, reafirmación de cooperación OTAN/UE; reinicio de diálogo de seguridad estructurado mediante mecanismo 2+2; reactivación de cooperación técnica con OTAN.",
-            medios: "Cancillería, misiones diplomáticas, mecanismo 2+2, asesores de seguridad, equipos técnicos de Defensa, centros de excelencia OTAN.",
-            paraque: "Restablecer la confianza política, la previsibilidad y la agenda de seguridad compartida con los principales aliados estratégicos.",
-            metas: "Declaración conjunta con EE.UU. Cronograma de restablecimiento con Israel. Agenda 2+2 reactivada. Nuevo programa de cooperación OTAN–Colombia negociado."
-          },
-          {
-            cuando: "T2 · 2026–2030",
-            como: "Reforma y modernización de la cooperación en seguridad con EE.UU.; Hoja de Ruta UE–Colombia en Seguridad y Justicia; fortalecimiento de la relación estratégica con OTAN; normalización plena con Israel; posicionamiento de Colombia como proveedor regional de seguridad.",
-            medios: "Programas de financiamiento FMF/IMET, cooperación trilateral, asistencia técnica; fondos europeos, Europol, Eurojust; cooperación tecnológica y sistemas duales.",
-            paraque: "Construir capacidades sostenibles contra el crimen transnacional, fortalecer el control territorial y convertir a Colombia en líder regional de seguridad.",
-            metas: "Nuevo Marco Bilateral de Seguridad Colombia–EE.UU. firmado. Hoja de Ruta Colombia–UE implementada. Programas activos de transferencia tecnológica con Israel. Participación en proyectos de innovación OTAN."
-          }
-        ]
-      },
-      {
-        letra: "b",
-        desc: "Conseguir apoyos y recursos internacionales para fortalecer las capacidades de la Fuerza Pública.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Reactivar marcos políticos con EE.UU., UE, OTAN e iniciar normalización con Israel; definir una Estrategia Integral de Seguridad 2030; crear una Unidad Interinstitucional de Cooperación en Seguridad; blindar la política de DD.HH. y DIH en la Fuerza Pública.",
-            medios: "Visitas oficiales, diplomacia silenciosa, diálogo 2+2, comunicados conjuntos; Consejo de Seguridad, mesas técnicas; integración Defensa–Interior–Policía–Cancillería; planes de formación, acuerdos con ONU, UE, OTAN.",
-            paraque: "Ofrecer un marco claro para la cooperación, asegurar la prioridad de Colombia en agendas internacionales y generar confianza para recibir equipos sensibles y mayor financiamiento.",
-            metas: "Declaración conjunta con EE.UU. Estrategia publicada y presentada a socios. Unidad creada con portafolio inicial de proyectos. Plan de DD.HH. adoptado con primeros programas financiados."
-          },
-          {
-            cuando: "T2 · 2026–2030",
-            como: "Negociar nuevo marco integral de cooperación en seguridad con EE.UU. (FMF, IMET, DoD); profundizar relación con UE en seguridad y justicia; actualizar y expandir cooperación con OTAN; normalizar plenamente la cooperación tecnológica con Israel; aplicar mecanismos binacionales en fronteras y corredores críticos.",
-            medios: "FMF, IMET, DoD, Departamento de Estado; European Peace Facility, Europol, Eurojust, NDICI; IPCP, centros de excelencia OTAN; sistemas duales, drones, mando y control; acuerdos con Ecuador, Perú, Brasil, Panamá y OEA–ONU.",
-            paraque: "Fortalecer capacidades contra el crimen organizado, narcotráfico y ciberamenazas; elevar estándares y asegurar interoperabilidad con aliados; reducir la movilidad de economías ilícitas.",
-            metas: "Plan plurianual Colombia–EE.UU. firmado con aumento de asistencia no reembolsable. Programas de cooperación con UE financiados. Participación y certificaciones OTAN. Proyectos activos de transferencia tecnológica con Israel. Mesas binacionales activas con operaciones conjuntas regulares."
-          }
-        ]
-      },
-      {
-        letra: "c",
-        desc: "Articular esfuerzos interinstitucionales e internacionales para combatir las redes del crimen organizado transnacional y sus fuentes de financiación.",
-        filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Adoptar una Estrategia Nacional contra el Crimen Organizado Transnacional 2030; crear un Consejo Nacional y una Unidad Interinstitucional de Cooperación; iniciar restablecimiento de alianzas con EE.UU., UE, OTAN e Israel; blindar el enfoque de DD.HH. y lucha anticorrupción en la Fuerza Pública.",
-            medios: "Consejo de Seguridad, mesas técnicas, coordinación interinstitucional; integración Defensa–Interior–Policía–Cancillería–Justicia–Hacienda; planes de formación, acuerdos ONU–UE–OTAN.",
-            paraque: "Unificar el diagnóstico, las prioridades y las metas para negociar cooperación; articular esfuerzos y construir un portafolio único de proyectos financiables.",
-            metas: "Estrategia aprobada y presentada a socios internacionales. Unidad creada con portafolio preliminar definido. Acuerdos iniciales y canales de cooperación reactivados. Plan de DD.HH. adoptado con verificación internacional en marcha."
-          },
-          {
-            cuando: "T2 · 2026–2030",
-            como: "Negociar Marco Integral Colombia–EE.UU. 2026–2032; implementar Hoja de Ruta Colombia–UE en Seguridad y Justicia; actualizar cooperación con OTAN en integridad, doctrina y ciberdefensa; normalizar cooperación tecnológica y de inteligencia con Israel; aplicar mecanismos binacionales en fronteras y corredores críticos.",
-            medios: "FMF, IMET, DoD, Departamento de Estado, cooperación trilateral; European Peace Facility, Europol, Eurojust, NDICI; IPCP, centros de excelencia; sistemas duales, drones, entrenamiento especializado; acuerdos con Ecuador, Perú, Brasil, Panamá y OEA–ONU.",
-            paraque: "Fortalecer capacidades contra crimen organizado, narcotráfico y ciberamenazas; elevar estándares; asegurar interoperabilidad; reducir flujos criminales transfronterizos.",
-            metas: "Marco firmado, aumento de asistencia no reembolsable y entrenamiento. Programas operativos financiados por la UE. Participación y certificaciones OTAN en áreas clave. Proyectos activos de transferencia tecnológica. Mesas binacionales activas y operaciones conjuntas regulares."
-          }
-        ]
-      }
+      { letra:"a", desc:"Reconstruir alianzas con EE.UU., Israel, OTAN y organismos internacionales mediante mecanismo 2+2.", status:"full", r4tag:["R2"], nota:"Cubierto en R2 (Acción 3.9 — convenios con Israel, EE.UU., Ecuador, Corea del Sur) y R1 (Acción 1.7 y 1.10). Bien alineado.", filas:[{cuando:"T1·100 días",como:"Declaración conjunta con EE.UU.; acercamientos con Israel; mecanismo 2+2; cooperación OTAN.",medios:"Cancillería, misiones diplomáticas, equipos técnicos de Defensa.",paraque:"Restablecer confianza política y agenda de seguridad compartida.",metas:"Declaración conjunta EE.UU. Agenda 2+2 reactivada. Nuevo programa OTAN–Colombia."},{cuando:"T2·2026–2030",como:"Reforma y modernización de cooperación en seguridad; Hoja de Ruta UE–Colombia; fortalecimiento OTAN.",medios:"FMF/IMET, cooperación trilateral, fondos europeos.",paraque:"Construir capacidades sostenibles y convertir Colombia en líder regional de seguridad.",metas:"Marco Bilateral firmado. Programas activos de transferencia tecnológica con Israel."}] },
+      { letra:"b", desc:"Recursos y apoyos internacionales para fortalecer capacidades de la Fuerza Pública (FMF, IMET, European Peace Facility).", status:"full", r4tag:["R2"], nota:"Cubierto en R2 (Acciones 3.3, 3.7, 3.9). Las 4R contemplan Plan Colombia 2.0 con adaptaciones al siglo XXI.", filas:[{cuando:"T1·100 días",como:"Reactivar marcos con EE.UU., UE, OTAN; estrategia integral de seguridad 2030; blindar política de DD.HH. en Fuerza Pública.",medios:"Visitas oficiales, diplomacia silenciosa, integración Defensa–Interior–Cancillería.",paraque:"Asegurar prioridad de Colombia en agendas internacionales y financiamiento.",metas:"Declaración conjunta EE.UU. Estrategia publicada. Unidad creada."},{cuando:"T2·2026–2030",como:"Nuevo marco Colombia–EE.UU.; Hoja de Ruta UE; cooperación tecnológica Israel; mecanismos binacionales.",medios:"FMF, IMET, DoD; European Peace Facility; sistemas duales, drones.",paraque:"Fortalecer contra crimen organizado y ciberamenazas; elevar estándares.",metas:"Plan plurianual firmado. Programas UE financiados. Proyectos activos Israel."}] },
+      { letra:"c", desc:"Estrategia Nacional contra el Crimen Organizado Transnacional 2030 con Consejo Nacional y unidad interinstitucional.", status:"partial", r4tag:["R1","R2"], nota:"Cubierto en R1 (Acciones 1.7, 1.10) y R2 (Acciones 3.3, 3.9). Pinzón añade la creación formal de un Consejo Nacional de Coordinación y una Estrategia 2030 publicada con portafolio financiable. Enriquecer Acciones 1.7 y 1.9.", filas:[{cuando:"T1·100 días",como:"Adoptar Estrategia Nacional contra Crimen Organizado Transnacional 2030; Consejo Nacional y Unidad Interinstitucional.",medios:"Consejo de Seguridad; integración Defensa–Interior–Policía–Cancillería–Justicia.",paraque:"Unificar diagnóstico, prioridades y metas para negociar cooperación.",metas:"Estrategia aprobada. Unidad creada con portafolio. Canales reactivados."},{cuando:"T2·2026–2030",como:"Hoja de Ruta Colombia–UE; mesas binacionales en fronteras; interoperabilidad con aliados.",medios:"FMF, IMET, Europol, Eurojust; acuerdos Ecuador, Perú, Brasil, Panamá.",paraque:"Fortalecer capacidades; reducir flujos criminales transfronterizos.",metas:"Marco firmado. Participación y certificaciones OTAN. Operaciones conjuntas regulares."}] }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 8
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 8 ══════
   {
     num: 8,
     titulo: "Avance en el fortalecimiento de la Defensa Nacional",
     tareas: [
       {
         letra: "a",
-        desc: "Enfocar la DNI en su misión de inteligencia estratégica y amenazas externas.",
+        desc: "DNI enfocada en inteligencia estratégica y amenazas externas: Consejo de Inteligencia Estratégica y Centro Nacional de Prospectiva.",
+        status: "no",
+        r4tag: ["R2","NUEVO EJE"],
+        nota: "NO EXISTE como propuesta específica en las 4R. Las 4R reestructuran el Plan Nacional de Inteligencia (Acción 1.9) pero no contemplan la reorientación estratégica de la DNI ni el Centro Nacional de Prospectiva y Riesgos Estratégicos. Incorporar en R2 (Eje 3) como nueva acción: 'Rediseño estratégico de la DNI'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Redefinir oficialmente el mandato estratégico de la DNI; revisar y ajustar la estructura interna; diagnóstico integral de capacidades; instalar un Consejo de Inteligencia Estratégica (CIE); imponer nuevas prioridades de producción de inteligencia; separación clara entre inteligencia estratégica y operativa.",
-            medios: "Orientación presidencial y acto administrativo; equipo jurídico y técnico para reformulación institucional; apoyo del MinDefensa y Cancillería; auditoría externa de capacidades; reasignación presupuestal inicial.",
-            paraque: "Anticipar riesgos que comprometen la seguridad y estabilidad del Estado; evitar la politización del aparato de inteligencia; fortalecer la capacidad del Presidente de tomar decisiones informadas; mejorar la coordinación con aliados internacionales.",
-            metas: "Reorientación oficial de la misión de la DNI aprobada y publicada. Diagnóstico del 100% de capacidades, brechas y riesgos. Creación del Consejo de Inteligencia Estratégica. Primera Agenda Nacional de Inteligencia Estratégica entregada al Presidente."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Profesionalización completa de la DNI; modernización tecnológica; modelo de cooperación internacional ampliado; desarrollo de la Inteligencia Geoestratégica Nacional; crear el Centro Nacional de Prospectiva y Riesgos Estratégicos; reorganizar la comunidad de inteligencia para evitar duplicidades.",
-            medios: "Presupuesto plurianual; formación estratégica de analistas y directivos; acuerdos internacionales de cooperación; infraestructura tecnológica segura; construcción y equipamiento del Centro de Prospectiva.",
-            paraque: "Convertir a la DNI en el órgano de inteligencia estratégica del Estado; eliminar duplicidades; guiar la toma de decisiones del nivel más alto.",
-            metas: "DNI 100% estratégica sin funciones operativas o policiales. 80% del personal certificado en análisis estratégico e inteligencia geopolítica. Al menos 3 acuerdos de cooperación internacional de alto nivel firmados y activos. Centro Nacional de Prospectiva operando con informes trimestrales."
-          }
+          { cuando:"T1·100 días", como:"Redefinir mandato estratégico DNI; instalar Consejo de Inteligencia Estratégica (CIE); separar inteligencia estratégica de operativa.", medios:"Orientación presidencial; equipo jurídico y técnico; auditoría externa; reasignación presupuestal.", paraque:"Anticipar riesgos que comprometen estabilidad del Estado; evitar politización del aparato.", metas:"Misión DNI redefinida y publicada. Diagnóstico 100%. CIE creado. Primera Agenda Nacional de Inteligencia Estratégica." },
+          { cuando:"T2·Resto período", como:"Profesionalización completa; modernización tecnológica; Centro Nacional de Prospectiva y Riesgos Estratégicos; reorganizar comunidad de inteligencia.", medios:"Presupuesto plurianual; formación de analistas; acuerdos internacionales; infraestructura segura.", paraque:"Convertir DNI en órgano de inteligencia estratégica del Estado; guiar toma de decisiones del nivel más alto.", metas:"DNI 100% estratégica. 80% personal certificado. 3 acuerdos internacionales. Centro de Prospectiva operando con informes trimestrales." }
         ]
       },
       {
         letra: "b",
-        desc: "Fortalecer y equipar el Sistema de Defensa Nacional (SIDEN) de las Fuerzas Militares.",
+        desc: "Fortalecer y equipar el Sistema de Defensa Nacional (SIDEN): defensa aérea multicapa, blindados, vigilancia marítima, ciberdefensa.",
+        status: "no",
+        r4tag: ["R2","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. El SIDEN (defensa aérea multicapa, blindados 8×8, PES y OPV navales, red de radares C4ISR) es un componente de Defensa Nacional ausente en las 4R que solo contemplan seguridad interna. Incorporar en R2 (Eje 3) como nueva acción: 'Fortalecimiento del SIDEN y capacidades disuasivas'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Revisión técnica del SIDEN con el Comando General y MinDefensa; auditoría de capacidades críticas (defensa aérea, movilidad terrestre, vigilancia marítima, ciberdefensa, inteligencia estratégica); mesa de modernización conjunta Ejército–Armada–FAC; reactivación de la industria nacional (COTECMAR, CIAC, INDUMIL); revisión del marco financiero.",
-            medios: "Equipo técnico presidencial para defensa y seguridad estratégica; acceso a información clasificada del SIDEN y Comando General; recursos para estudios de factibilidad; coordinación con MinHacienda; activación de agregadurías militares.",
-            paraque: "Garantizar que el país tenga un diagnóstico realista de sus capacidades; asegurar que las decisiones de modernización sean técnicas, no políticas; blindar el SIDEN como política de Estado.",
-            metas: "Documento de actualización del SIDEN con prioridades 2026–2030. Plan de modernización conjunta aprobado por el Consejo de Seguridad Nacional. Contratos marco proyectados con industria nacional. Hoja de ruta de ToT con socios estratégicos (OTAN, EE.UU., Corea del Sur, Israel, España)."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Modernización de capacidades críticas: defensa aérea multicapa, movilidad y maniobra terrestre (blindados 8×8, artillería autopropulsada, UAV), capacidades navales estratégicas (PES, OPV, vigilancia costera), renovación de aviación de combate, ciberdefensa y guerra electrónica; interoperabilidad conjunta; industria nacional como eje; profesionalización y bienestar.",
-            medios: "Presupuesto multianual garantizado (blindado por ley de estabilidad estratégica); cooperación internacional para ToT y entrenamiento; alianzas con universidades y centros de investigación; contratos plurianuales con industria nacional; marco normativo para compras conjuntas y procesos acelerados.",
-            paraque: "Recuperar la capacidad disuasiva perdida por obsolescencia; garantizar la soberanía territorial en fronteras terrestres, marítimas y aéreas; reducir la dependencia externa mediante producción nacional; preparar a las FF.MM. para amenazas del siglo XXI.",
-            metas: "Sistema de defensa aérea multicapa operativo en al menos 2 regiones estratégicas. 1 PES en construcción y 2 OPV entregadas por COTECMAR. 55 blindados 8×8 operativos. Red nacional de radares modernizada e integrada al C4ISR. 2 plataformas de guerra electrónica en operación. 40% de la inversión en defensa ejecutada con industria nacional."
-          }
+          { cuando:"T1·100 días", como:"Revisión técnica SIDEN con Comando General; auditoría de capacidades críticas; mesa de modernización conjunta; reactivar industria nacional (COTECMAR, CIAC, INDUMIL).", medios:"Equipo técnico presidencial; acceso a información clasificada; MinHacienda; agregadurías militares.", paraque:"Diagnóstico realista de capacidades; decisiones técnicas no políticas; blindar SIDEN como política de Estado.", metas:"Documento actualización SIDEN. Plan modernización aprobado. Contratos marco con industria nacional. Hoja de ruta ToT con socios estratégicos." },
+          { cuando:"T2·Resto período", como:"Defensa aérea multicapa, blindados 8×8, capacidades navales (PES, OPV), renovación aviación de combate, ciberdefensa y guerra electrónica.", medios:"Presupuesto multianual; cooperación internacional ToT; contratos plurianuales con industria nacional.", paraque:"Recuperar capacidad disuasiva; soberanía en fronteras; reducir dependencia externa.", metas:"Sistema defensa aérea multicapa en 2 regiones. 1 PES en construcción. 55 blindados 8×8. Red nacional de radares modernizada. 40% inversión con industria nacional." }
         ]
       },
       {
         letra: "c",
-        desc: "Fortalecer las capacidades estratégicas en Ciberdefensa.",
+        desc: "Capacidades estratégicas en Ciberdefensa: ColCERT, CCOC, CCP, Mando Conjunto de Ciberdefensa y Red Nacional de Laboratorios.",
+        status: "partial",
+        r4tag: ["R2"],
+        nota: "Cubierto parcialmente en R2 (Acción 3.8 — Comando Conjunto de Ciberseguridad). Pinzón es más detallado: diagnóstico de todos los ministerios, 300 especialistas nuevos, capacidad ofensiva controlada, 5 laboratorios regionales e industria nacional de cibertecnología. Enriquecer Acción 3.8 significativamente.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Diagnóstico del estado actual de todos los componentes de la Estrategia Nacional de Ciberseguridad y Ciberdefensa (ColCERT, CCOC, CCP); alerta cibernética si es necesario; auditoría técnica completa de vulnerabilidades; actualizar el marco de reglas de enfrentamiento digital; Plan de Contención Rápida; Programa Nacional de Talento en Ciberdefensa.",
-            medios: "Recursos iniciales de emergencia para necesidades críticas; conectividad segura tipo Red Troncal del Estado; equipos de análisis forense digital; cooperación con países aliados; reforma organizacional mínima.",
-            paraque: "Proteger la soberanía digital frente a ciberamenazas externas, crimen organizado transnacional y grupos híbridos; garantizar la continuidad de servicios esenciales del Estado; blindar capacidades militares y de seguridad frente a espionaje y sabotaje.",
-            metas: "100% de los ministerios diagnosticados en vulnerabilidades críticas. Al menos 10 sectores de infraestructura crítica monitoreados bajo protocolos de alerta permanente. Mando Conjunto de Ciberdefensa actualizado y operativo. 300 especialistas nuevos incorporados. Tiempo de respuesta a ciberincidentes reducido en 30%."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Desarrollar capacidad de ciberdefensa ofensiva controlada; actualizar infraestructura crítica a estándares OT/IT; Red Nacional de Laboratorios de Ciberseguridad; desarrollar industria nacional de cibertecnología; actualizar el marco legal integral de ciberdefensa.",
-            medios: "Inversión plurianual en software y hardware; nuevas instalaciones; convenios internacionales permanentes; marco legislativo robusto.",
-            paraque: "Fortalecer la capacidad ofensiva y disuasiva del Estado; proteger datos ciudadanos y gubernamentales; posicionar a Colombia como líder regional en ciberseguridad.",
-            metas: "Vulnerabilidades críticas en entidades públicas –60%. Tiempo de detección y respuesta a incidentes –70%. 5 laboratorios de ciberseguridad en zonas estratégicas. Industria nacional produciendo al menos 20 soluciones propias de ciberdefensa. Marco jurídico actualizado para ciberdefensa estatal."
-          }
+          { cuando:"T1·100 días", como:"Diagnóstico de ColCERT, CCOC, CCP; auditoría de vulnerabilidades; actualizar reglas de enfrentamiento digital; Plan de Contención Rápida; Programa Nacional de Talento en Ciberdefensa.", medios:"Recursos de emergencia; Red Troncal del Estado; análisis forense digital; cooperación aliados.", paraque:"Proteger soberanía digital; garantizar continuidad servicios del Estado; blindar capacidades militares.", metas:"100% ministerios diagnosticados. 10 sectores bajo alerta permanente. Mando Conjunto actualizado. 300 especialistas nuevos. Tiempo respuesta –30%." },
+          { cuando:"T2·Resto período", como:"Capacidad de ciberdefensa ofensiva controlada; Red Nacional de Laboratorios; industria nacional de cibertecnología; marco legal integral.", medios:"Inversión plurianual; nuevas instalaciones; convenios internacionales permanentes.", paraque:"Fortalecer capacidad ofensiva y disuasiva; posicionar Colombia como líder regional en ciberseguridad.", metas:"Vulnerabilidades críticas en entidades públicas –60%. 5 laboratorios en zonas estratégicas. 20 soluciones propias. Marco jurídico actualizado." }
         ]
       },
       {
         letra: "d",
-        desc: "Potenciar las capacidades de inteligencia en Batallones de Frontera.",
+        desc: "Potenciar inteligencia en Batallones de Frontera: Red Integrada de Inteligencia Fronteriza (RIIF) con drones MALE y sensores.",
+        status: "no",
+        r4tag: ["R2","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. Los Batallones de Frontera con inteligencia especializada, RIIF y drones MALE son una capacidad de Defensa Nacional ausente. Incorporar en R2 (Eje 3) como nueva acción: 'Inteligencia de frontera y vigilancia persistente'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear el Programa Nacional de Inteligencia de Frontera (PNIF); reforzar equipos de inteligencia en zonas críticas; instalar células de análisis operativo en cada batallón de frontera; activar capacidades rápidas de inteligencia táctica; implementar un protocolo de coordinación con autoridades de frontera.",
-            medios: "Dotación inicial de equipos requeridos; refuerzo de personal a zonas críticas; fortalecimiento de las instalaciones; actualización de protocolos.",
-            paraque: "Detectar y neutralizar amenazas externas e híbridas antes de que ingresen al territorio; aumentar la capacidad de anticipación estratégica en zonas de menor presencia institucional; controlar la actividad criminal transfronteriza.",
-            metas: "8 batallones de frontera con células de inteligencia operativa reforzadas. 80% de los corredores ilegales priorizados identificados y mapeados. Alertas tempranas verificadas +30%. 150 nuevos especialistas desplegados en unidades de frontera."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Crear la Red Integrada de Inteligencia Fronteriza (RIIF); modernizar sensores y vigilancia remota; enviar equipos permanentes de inteligencia especializada; integrar cooperación internacional.",
-            medios: "Sistema nacional de sensores fronterizos; drones MALE (media altitud, larga autonomía); centros de datos protegidos y plataformas de IA; comunicaciones satelitales militares; laboratorios de análisis geoespacial.",
-            paraque: "Reducir las rutas transfronterizas ilícitas activas; integrar inteligencia humana, electrónica y geoespacial; reforzar la soberanía en zonas limítrofes.",
-            metas: "Rutas transfronterizas ilícitas activas –50%. 100% de los batallones de frontera operando bajo la RIIF. Monitorización continua del mínimo 70% de la línea de frontera priorizada."
-          }
+          { cuando:"T1·100 días", como:"Crear PNIF (Programa Nacional de Inteligencia de Frontera); reforzar equipos en zonas críticas; instalar células de análisis operativo en cada batallón.", medios:"Dotación inicial de equipos; refuerzo de personal; protocolos de coordinación.", paraque:"Detectar amenazas externas antes de ingresar al territorio; controlar actividad criminal transfronteriza.", metas:"8 batallones con células reforzadas. 80% corredores ilegales mapeados. Alertas tempranas +30%. 150 especialistas desplegados." },
+          { cuando:"T2·Resto período", como:"Red Integrada de Inteligencia Fronteriza (RIIF); modernizar sensores remotos; drones MALE; cooperación internacional.", medios:"Sensores fronterizos nacionales; drones MALE; centros de datos con IA; comunicaciones satelitales; análisis geoespacial.", paraque:"Reducir rutas transfronterizas ilícitas; integrar inteligencia humana, electrónica y geoespacial.", metas:"Rutas ilícitas activas –50%. 100% batallones bajo RIIF. 70% de la frontera priorizada monitoreada." }
         ]
       },
       {
         letra: "e",
-        desc: "Potenciar las capacidades frente a ataques estratégicos no convencionales (drones y otras amenazas).",
+        desc: "Sistema Nacional de Defensa Anti-Drones (SINAD): anillo de seguridad aérea, interceptores, energía dirigida y Red REDAN.",
+        status: "no",
+        r4tag: ["R2","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. El SINAD es urgente: en 2025 se registraron 277 ataques con drones (más del doble que en 2024). Las 4R mencionan drones propios (Eje 3) pero no un sistema estructurado antidrones. Incorporar en R2 (Eje 3) como nueva acción de alta prioridad: 'Sistema Nacional Antidrones (SINAD)'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Crear el Sistema Nacional de Defensa Anti-Drones (SINAD); proteger de inmediato los puntos vitales de la nación; desplegar escuadras móviles antidrones; implementar un «Anillo de Seguridad Aérea de Baja Altura».",
-            medios: "50 sistemas antidrones portátiles; 30 radares de baja altura; 100 sensores RF para detección; software nacional de alerta temprana; recursos jurídicos claros para operadores que deban neutralizar drones hostiles.",
-            paraque: "Neutralizar el principal vector de amenaza asimétrica del siglo XXI; proteger la infraestructura crítica nacional; frenar el uso de drones por grupos armados ilegales con capacidad de ataque ya demostrada (277 ataques en 2025).",
-            metas: "30 instalaciones críticas con defensa antidrones operativa. Vuelos ilegales sobre infraestructura crítica –40%. 70 equipos antidrones distribuidos en Fuerzas Especiales, Policía y bases militares. Protocolos unificados de neutralización aprobados. 300 operadores antidrones entrenados."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Determinar la estrategia y estructura de Defensa frente a Amenazas No Convencionales; construir red nacional de sensores y radares de baja altura integrados al CCOFA; desarrollar drones interceptores de fabricación nacional; integrar IA en detección y clasificación de amenazas; adquirir sistemas de energía dirigida (láser y microondas); cooperación internacional profunda.",
-            medios: "Radares 3D de baja potencia; plataformas de guerra electrónica; IA militar aplicada; laboratorios de ensayo para drones hostiles; drones interceptores MALE y tácticos; doctrina y marco jurídico especializados.",
-            paraque: "Convertir a Colombia en referente regional en defensa ante amenazas no convencionales; proteger el 75% de la infraestructura crítica; desarrollar capacidades propias que reduzcan la dependencia externa.",
-            metas: "Cobertura del 75% de la infraestructura crítica nacional con defensa antidrone. Intentos de ataque con drones en zonas de conflicto –70%. Sistemas de energía dirigida operando en al menos 4 instalaciones estratégicas. Industria nacional desarrollando al menos 5 tecnologías antidrones propias. Red Nacional Anti-Drones (REDAN) operativa 24/7, conectada con FF.MM., Policía y Aerocivil."
-          }
+          { cuando:"T1·100 días", como:"Crear SINAD; proteger puntos vitales; desplegar escuadras móviles antidrones; implementar Anillo de Seguridad Aérea de Baja Altura.", medios:"50 sistemas antidrones portátiles; 30 radares de baja altura; 100 sensores RF; software de alerta temprana.", paraque:"Neutralizar el principal vector de amenaza asimétrica del siglo XXI; proteger infraestructura crítica.", metas:"30 instalaciones con defensa antidrones. Vuelos ilegales –40%. 70 equipos distribuidos. 300 operadores entrenados." },
+          { cuando:"T2·Resto período", como:"Red REDAN 24/7; drones interceptores nacionales; sistemas de energía dirigida (láser y microondas); IA en detección.", medios:"Radares 3D; guerra electrónica; IA militar; drones MALE; doctrina especializada.", paraque:"Colombia como referente regional en defensa no convencional; proteger 75% de infraestructura crítica.", metas:"75% infraestructura con defensa antidrone. Ataques en zonas de conflicto –70%. Energía dirigida en 4 instalaciones. REDAN operativa 24/7." }
         ]
       }
     ]
   },
 
-  // ══════════════════════════════════════════
-  // LÍNEA 9
-  // ══════════════════════════════════════════
+  // ══════ LÍNEA 9 ══════
   {
     num: 9,
-    titulo: "Contribución al desarrollo mediante las capacidades especiales del GSED y la Fuerza Pública",
+    titulo: "Contribución al desarrollo mediante capacidades especiales del GSED y la Fuerza Pública",
     tareas: [
       {
         letra: "a",
-        desc: "Implementar líneas de apoyo de las empresas del GSED hacia objetivos sociales y de desarrollo.",
+        desc: "Líneas de apoyo del GSED (COTECMAR, CIAC, INDUMIL, DEFONTEC) hacia objetivos sociales y de desarrollo.",
+        status: "no",
+        r4tag: ["R3","NUEVO EJE"],
+        nota: "NO EXISTE en las 4R. El GSED (Grupo Social y Empresarial del Sector Defensa) como motor de desarrollo económico, generación de empleo e industria nacional de defensa es un componente completamente ausente. Incorporar en R3 (Eje 4) como nueva acción: 'Empleo de capacidades industriales de defensa para el desarrollo'.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Auditar y revisar el portafolio del GSED; identificar oportunidades de expansión y vinculación al Plan Nacional de Desarrollo; establecer alianzas estratégicas con el sector privado; mapear proyectos en ejecución y su articulación con territorios críticos.",
-            medios: "MinDefensa, GSED, Cotecmar, INDUMIL, DEFONTEC, CIAC, Universidad Militar Nueva Granada, entidades del sector.",
-            paraque: "Maximizar la contribución del GSED al desarrollo nacional, su autosostenibilidad financiera y su articulación con los objetivos de seguridad y desarrollo territorial.",
-            metas: "Auditoría del GSED completada. 5 nuevos contratos con el sector privado firmados. Mapa de proyectos activos entregado al MinDefensa."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Implementar el Plan de Expansión del GSED; desarrollar nuevas capacidades en industria de defensa, salud, educación y servicios; identificar líneas de investigación y proyectos en coordinación con universidades, instituciones y empresas que contribuyan al desarrollo; vincular al GSED con cadenas de valor en territorios recuperados.",
-            medios: "MinDefensa, GSED, MinComercio, DNP, sector privado, cooperación internacional; Universidad Militar Nueva Granada, INDUMIL, CIAC, COTECMAR.",
-            paraque: "Convertir al GSED en un motor de desarrollo económico, generación de empleo de calidad y fortalecimiento de la industria nacional de defensa.",
-            metas: "GSED con ingresos crecientes en un 30%. 5.000 nuevos empleos generados. Nuevas líneas de negocio en tecnología y salud. 40% de la inversión en defensa ejecutada con industria nacional."
-          }
+          { cuando:"T1·100 días", como:"Auditar portafolio del GSED; identificar oportunidades; alianzas con sector privado; mapear proyectos activos.", medios:"MinDefensa, GSED, Cotecmar, INDUMIL, DEFONTEC, CIAC, Universidad Militar Nueva Granada.", paraque:"Maximizar contribución del GSED al desarrollo nacional y su autosostenibilidad financiera.", metas:"Auditoría completada. 5 nuevos contratos privados. Mapa de proyectos entregado." },
+          { cuando:"T2·Resto período", como:"Plan de Expansión del GSED; nuevas capacidades en defensa, salud, educación y servicios; vinculación con cadenas de valor en territorios recuperados.", medios:"MinDefensa, MinComercio, DNP, sector privado, cooperación internacional.", paraque:"Convertir GSED en motor de desarrollo económico y empleo de calidad.", metas:"GSED con ingresos +30%. 5.000 nuevos empleos. 40% inversión en defensa con industria nacional." }
         ]
       },
       {
         letra: "b",
-        desc: "Fortalecer el empleo de los Ingenieros Militares en la ejecución de obras de infraestructura en zonas críticas.",
+        desc: "Ingenieros Militares en infraestructura comunitaria: 50 municipios críticos, 100 obras iniciadas en T1.",
+        status: "full",
+        r4tag: ["R3"],
+        nota: "Cubierto en R3 (Acción 4.1 — brigadas de acción integral, ingenieros militares llevan desarrollo). Las 4R contemplan explícitamente el rol de los ingenieros militares.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Activar brigadas de acción integral en 50 municipios críticos; desplegar ingenieros militares en obras de infraestructura comunitaria; fortalecimiento de las capacidades de construcción y mantenimiento de las Unidades de Ingenieros Militares.",
-            medios: "Batallones de ingenieros militares, Ejército Nacional, ART, MinAgricultura, DNP, Comando de Ingenieros del Ejército y sus unidades.",
-            paraque: "Utilizar las capacidades únicas de la Fuerza Pública para contribuir al desarrollo en zonas donde el Estado tiene poca presencia; preparar capacidades de construcción y mantenimiento para la fase de consolidación territorial.",
-            metas: "50 municipios con brigadas de acción integral activas. 100 obras de infraestructura iniciadas."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Implementar el Programa Nacional de Desarrollo Integral con Fuerza Pública; articular con el Plan Nacional de Desarrollo; ejecutar obras de infraestructura en áreas críticas del territorio: vías terciarias, puentes, infraestructura comunitaria en zonas recuperadas.",
-            medios: "MinDefensa, MinAgricultura, DNP, ART, gobernaciones, alcaldías, cooperación internacional; Comando de Ingenieros del Ejército y sus unidades.",
-            paraque: "Consolidar la presencia estatal en territorios críticos a través de la articulación seguridad-desarrollo; apoyar el desarrollo de obras de infraestructura que generen legitimidad institucional y alternativas económicas.",
-            metas: "500 proyectos de desarrollo ejecutados por la Fuerza Pública. 200 municipios con presencia integral del Estado. Avance significativo en vías terciarias, conectividad y servicios básicos."
-          }
+          { cuando:"T1·100 días", como:"Activar brigadas en 50 municipios críticos; ingenieros militares en obras comunitarias; fortalecer capacidades de ingeniería.", medios:"Batallones de ingenieros, Ejército, ART, MinAgricultura, DNP.", paraque:"Utilizar capacidades únicas de la Fuerza Pública en desarrollo donde el Estado tiene poca presencia.", metas:"50 municipios con brigadas activas. 100 obras de infraestructura iniciadas." },
+          { cuando:"T2·Resto período", como:"Programa Nacional de Desarrollo Integral con Fuerza Pública; vías terciarias, puentes, infraestructura en zonas recuperadas.", medios:"MinDefensa, MinAgricultura, DNP, ART, gobernaciones, cooperación.", paraque:"Consolidar presencia estatal en territorios críticos mediante seguridad–desarrollo.", metas:"500 proyectos ejecutados. 200 municipios con presencia integral." }
         ]
       },
       {
         letra: "c",
-        desc: "Fortalecer la sustitución inteligente de cultivos ilícitos como alternativa real para campesinos.",
+        desc: "Sustitución inteligente de cultivos ilícitos como alternativa real para campesinos.",
+        status: "full",
+        r4tag: ["R3"],
+        nota: "Cubierto en R3 (Acción 4.3 — sustitución inteligente de cultivos ilícitos). Bien alineado.",
         filas: [
-          {
-            cuando: "T1 · 100 días",
-            como: "Activar el Programa Nacional de Sustitución Voluntaria de Cultivos Ilícitos; garantizar pagos y acompañamiento inmediato a familias que suscriban acuerdos; articular con la Fuerza Pública como garante de seguridad para los procesos de sustitución.",
-            medios: "ART, MinAgricultura, Ejército, Policía, DNP, PNUD, UNODC.",
-            paraque: "Ofrecer alternativas económicas reales a los campesinos que dependen de los cultivos ilícitos; generar condiciones para que la sustitución voluntaria sea sostenible.",
-            metas: "10.000 familias vinculadas a sustitución voluntaria. 5.000 ha con proyectos productivos alternativos."
-          },
-          {
-            cuando: "T2 · Resto del período",
-            como: "Escalar el programa a nivel nacional; integrar la sustitución con cadenas de valor legales y mercados nacionales e internacionales; articular con el PRONEL (Programa Nacional de Economías Lícitas) de la Línea 4.",
-            medios: "ART, MinAgricultura, MinComercio, bancos de desarrollo, cooperación internacional.",
-            paraque: "Reducir estructuralmente la dependencia de las comunidades rurales de los cultivos ilícitos; consolidar economías legales en territorios recuperados.",
-            metas: "50.000 familias con alternativas productivas sostenibles. Cultivos ilícitos –30% en zonas de intervención."
-          }
+          { cuando:"T1·100 días", como:"Activar Programa Nacional de Sustitución Voluntaria; pagos inmediatos; articular Fuerza Pública como garante.", medios:"ART, MinAgricultura, Ejército, Policía, DNP, PNUD, UNODC.", paraque:"Alternativas económicas reales para campesinos; sustitución voluntaria sostenible.", metas:"10.000 familias vinculadas. 5.000 ha con proyectos productivos alternativos." },
+          { cuando:"T2·Resto período", como:"Escalar a nivel nacional; integrar con cadenas de valor legales y mercados; articular con PRONEL.", medios:"MinAgricultura, MinComercio, bancos de desarrollo, cooperación.", paraque:"Reducir dependencia estructural de cultivos ilícitos.", metas:"50.000 familias con alternativas sostenibles. Cultivos –30% en zonas de intervención." }
         ]
       }
     ]
   }
 
-]; // fin de LINEAS
+];
 
-// ──────────────────────────────────────────────
-//  RENDER
-// ──────────────────────────────────────────────
+// ── COUNTERS ──
+let counts = { full: 0, partial: 0, no: 0 };
+LINEAS.forEach(l => l.tareas.forEach(t => counts[t.status]++));
+
+// ── STATUS LABEL ──
+function statusLabel(s) {
+  if (s === 'full')    return '<span class="status-badge sb-full">✓ YA CUBIERTO</span>';
+  if (s === 'partial') return '<span class="status-badge sb-partial">◑ PARCIALMENTE</span>';
+  return '<span class="status-badge sb-no">✕ INCORPORAR</span>';
+}
+
+// ── R BADGES ──
+function rBadges(tags) {
+  return tags.map(t => {
+    let cls = 'rnew';
+    if (t === 'R1') cls = 'r1';
+    else if (t === 'R2') cls = 'r2';
+    else if (t === 'R3') cls = 'r3';
+    else if (t === 'R4') cls = 'r4';
+    return `<span class="r-badge ${cls}">${t}</span>`;
+  }).join(' ');
+}
+
+// ── RENDER GRID ──
 function renderGrid() {
   const grid = document.getElementById('lineasGrid');
   LINEAS.forEach((linea, li) => {
     const card = document.createElement('div');
-    // L9 ocupa fila completa
     card.className = 'linea-card' + (li === 8 ? ' linea-full' : '');
 
     const header = document.createElement('div');
@@ -1194,8 +801,15 @@ function renderGrid() {
 
     linea.tareas.forEach((t, ti) => {
       const item = document.createElement('div');
-      item.className = 'tarea-item';
-      item.innerHTML = `<span class="tarea-letra">${t.letra}.</span><span class="tarea-texto">${t.desc}</span>`;
+      item.className = `tarea-item t-${t.status}`;
+      item.innerHTML = `
+        <div class="status-bar status-${t.status}"></div>
+        <div class="tarea-content">
+          ${statusLabel(t.status)}
+          ${rBadges(t.r4tag)}
+          <span class="tarea-letra">${t.letra}.</span>
+          <span class="tarea-desc">${t.desc}</span>
+        </div>`;
       item.addEventListener('click', () => openModal(li, ti));
       body.appendChild(item);
     });
@@ -1205,9 +819,7 @@ function renderGrid() {
   });
 }
 
-// ──────────────────────────────────────────────
-//  MODAL
-// ──────────────────────────────────────────────
+// ── MODAL ──
 function openModal(li, ti) {
   const linea = LINEAS[li];
   const tarea = linea.tareas[ti];
@@ -1216,16 +828,24 @@ function openModal(li, ti) {
   elLinea.textContent = `Línea ${linea.num} · ${linea.titulo}`;
   elLinea.style.color = LINE_COLORS[li];
 
-  document.getElementById('modalTitle').textContent =
-    `Tarea ${linea.num}${tarea.letra}. ${tarea.desc}`;
+  document.getElementById('modalTitle').textContent = `${tarea.letra.toUpperCase()}. ${tarea.desc}`;
+
+  document.getElementById('modalStatusRow').innerHTML = `
+    <span class="modal-status-label">Estado:</span>
+    ${statusLabel(tarea.status)}
+    <span class="modal-status-label" style="margin-left:8px">Ubicación en las 4R:</span>
+    ${rBadges(tarea.r4tag)}
+    <div style="width:100%;margin-top:8px;padding:8px 10px;background:#f8f7f4;border-left:3px solid ${tarea.status==='full'?'#16a34a':tarea.status==='partial'?'#d97706':'#dc2626'};border-radius:0 4px 4px 0;font-size:11.5px;color:#444;line-height:1.6">
+      <strong style="color:#111">Nota de integración:</strong> ${tarea.nota}
+    </div>`;
 
   let html = `<table class="meta-table">
     <colgroup>
-      <col style="width:105px">
+      <col style="width:110px">
       <col>
-      <col style="width:155px">
-      <col style="width:175px">
-      <col style="width:175px">
+      <col style="width:150px">
+      <col style="width:165px">
+      <col style="width:165px">
     </colgroup>
     <thead><tr>
       <th>Cuándo</th>
@@ -1241,7 +861,7 @@ function openModal(li, ti) {
       <td>${f.como}</td>
       <td>${f.medios}</td>
       <td>${f.paraque}</td>
-      <td class="metas">${f.metas}</td>
+      <td>${f.metas}</td>
     </tr>`;
   });
   html += '</tbody></table>';
@@ -1254,18 +874,19 @@ function closeModal() {
   document.getElementById('modalOverlay').classList.remove('open');
 }
 
-// Cerrar al hacer clic fuera del modal
 document.getElementById('modalOverlay').addEventListener('click', function(e) {
   if (e.target === this) closeModal();
 });
-
-// Botón cerrar
 document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
-
-// Cerrar con Escape
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeModal();
 });
+
+// ── FOOTER STATS ──
+document.getElementById('footerStats').innerHTML = `
+  <div class="stat-pill stat-full">✓ ${counts.full} tareas — ya cubiertas en las 4R</div>
+  <div class="stat-pill stat-partial">◑ ${counts.partial} tareas — incorporar parcialmente (enriquecer)</div>
+  <div class="stat-pill stat-no">✕ ${counts.no} tareas — NO existen: INCORPORAR a las 4R</div>`;
 
 renderGrid();
 </script>
